@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wedding design prototypes</title>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;font:15px system-ui;background:#e8e8ec;color:#1c1a24}header{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;background:#fff;border-bottom:1px solid #ccc}button{font:inherit;padding:8px 14px;border:1px solid #bbb;background:#fff;color:inherit;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#1c1a24;color:#fff}#w{margin-left:auto}iframe{flex:1;width:100%;border:0;margin:0 auto;background:#fff;min-height:0}iframe.p{width:390px;max-width:100%}</style></head>
+<body><header id="h"></header><iframe id="f" title="Prototype"></iframe><script>
+const N=["1-jharokha","2-gharchola","3-kamal","4-toran"],L=["1 Jharokha","2 Gharchola","3 Kamal","4 Toran"];
+const h=document.getElementById("h"),f=document.getElementById("f");
+function go(i){f.src=N[i]+".html";[...h.children].forEach((b,j)=>j<4&&b.setAttribute("aria-pressed",j===i))}
+L.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>go(i);h.append(b)});
+const w=document.createElement("button");w.id="w";w.textContent="Phone width";w.setAttribute("aria-pressed",false);w.onclick=()=>w.setAttribute("aria-pressed",f.classList.toggle("p"));h.append(w);go(0);
+</script></body></html>

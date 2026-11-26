@@ -1,26 +1,49 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* White & gold wedding palette */
+  --ivory: #fdfbf7;
+  --ivory-deep: #f6efe3;
+  --champagne: #f0e6d2;
+  --gold: #c9a227;
+  --gold-bright: #d4af37;
+  --gold-deep: #a07e1f;
+  --maroon: #7b2d26;
+  --ink: #2b2420;
+
+  --background: var(--ivory);
+  --foreground: var(--ink);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  font-family: var(--font-mulish), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Gold text with a subtle metallic gradient */
+.text-gold-metallic {
+  background: linear-gradient(
+    180deg,
+    #e7cf86 0%,
+    var(--gold-bright) 35%,
+    var(--gold) 55%,
+    var(--gold-deep) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }

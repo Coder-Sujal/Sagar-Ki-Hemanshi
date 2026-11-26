@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kamal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&display=swap"><link rel="stylesheet" href="base.css">
+<style>
+/* A moonlit Pichwai pond; one lotus opens event by event. */
+:root{color-scheme:dark;--bg:#0c2f33;--fg:#f3ece2;--pink:#f3a5b5;--line:#4f7a78;--field:#103b3f;--btn:#f3a5b5;--btnfg:#38131f;--focus:#fff;--r:30px}
+body{font-family:Figtree,sans-serif}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08}
+header{background:linear-gradient(#123f48,#0c2f33)}
+.hero{text-align:center;padding-block:54px 10px;display:grid;gap:18px}h1{font-size:clamp(3.2rem,8vw,6.6rem)}.hero p{font-size:1.15rem}
+#pond{overflow:hidden}#pond svg{width:100%;height:330px}
+section{padding-block:80px}h2{font-size:clamp(2.2rem,4.6vw,3.4rem);margin-bottom:24px}.mid{max-width:680px}#e{padding-top:0}
+.ev{display:grid;grid-template-columns:150px 1fr;gap:34px;min-height:210px}.ev svg{width:150px;height:100%;overflow:visible}
+.ev{position:relative;--x:75px}.ev::before{content:"";position:absolute;left:calc(var(--x) - 1.5px);width:3px;top:0;bottom:0;background:#4d8a6c}.ev:first-child::before{top:50%}.ev:last-child::before{bottom:50%}.ev svg{position:relative}
+.ev h3{font-size:2.1rem;color:var(--pink)}.ev div{padding-block:38px;display:grid;gap:5px;min-width:0;align-content:center}
+.light{color-scheme:light;background:#f9eef0;--fg:#38131f;color:var(--fg);--field:#fff;--line:#c98d9b;--btn:#9c2f51;--btnfg:#fff;--focus:#9c2f51}
+.two{display:grid;grid-template-columns:1fr 1.3fr;gap:50px}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:10px}.ev{grid-template-columns:84px 1fr;gap:18px}.ev{--x:42px}.ev svg{width:84px}}
+</style></head><body>
+<header><div class="wrap"><nav><strong>S &amp; H</strong><div><a href="#e">Events</a><a href="#r">RSVP</a></div></nav><div class="hero"><p>14 February 2027, Udaipur</p><h1>Sagar &amp; Hemanshi</h1><p>are getting married in <span data-days></span> days</p></div></div><div id="pond"></div></header>
+<section><div class="wrap"><div class="mid"><h2>Three days by the lake</h2><p>Together with our families, we invite you to three days of colour, music and ritual as we begin our life together.</p></div></div></section>
+<section id="e"><div class="wrap" id="ev"></div></section>
+<section id="r" class="light"><div class="wrap two"><h2>Save your place</h2><div id="rs"></div></div></section>
+<script src="shared.js"></script><script>
+const P=["#c9587c","#e58199","#f3a5b5","#fbd0d6"],W=["#d9a9b4","#f0cdd2","#f9e6e6","#fff"];
+const pad=(x,y,r,c)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.3}" fill="${c}"/><path d="M${x} ${y}L${x+r*.5} ${y+r*.3}L${x+r*.15} ${y+r*.34}Z" fill="#0c2f33"/>`;
+const bloom=(x,y,r,p,o=1)=>`<path d="M${x} ${y}Q${x+10} ${y+80} ${x} 340" stroke="#4d8a6c" stroke-width="4" fill="none"/>`+lotus(x,y,r,o,p,"#7a2644");
+fill("pond",`<svg viewBox="0 0 1400 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Lotus pond under a full moon"><circle cx="700" cy="125" r="112" fill="#f6e7c6"/>${[[90,270,90],[330,295,120],[590,268,80],[820,300,120],[1060,268,90],[1290,295,120]].map((a,i)=>pad(...a,i%2?"#2c6a55":"#235a4c")).join("")}${bloom(130,215,70,P)}${bloom(270,250,52,W,.6)}${bloom(410,190,60,P,.35)}${bloom(560,240,64,W)}${bloom(700,220,100,P)}${bloom(860,235,62,W)}${bloom(1000,185,58,P,.3)}${bloom(1140,240,64,W,.7)}${bloom(1270,205,74,P)}</svg>`);
+fill("ev",eventsHTML((e,i)=>`<article class="ev"><svg viewBox="0 0 150 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${lotus(75,120,i==4?66:54,i/4,P,"#7a2644")}</svg><div><h3>${e.name}</h3><b>${e.day}, ${e.time}</b><p>${e.place}. ${e.note}</p><p>Wear: ${e.wear}</p></div></article>`));
+fill("rs",rsvpHTML());
+</script></body></html>

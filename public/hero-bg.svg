@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Decorative golden mandala background">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="75%">
+      <stop offset="0%" stop-color="#fffdf9"/>
+      <stop offset="45%" stop-color="#fdfbf7"/>
+      <stop offset="78%" stop-color="#f6efe3"/>
+      <stop offset="100%" stop-color="#efe4cf"/>
+    </radialGradient>
+    <linearGradient id="goldline" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e7cf86"/>
+      <stop offset="55%" stop-color="#c9a227"/>
+      <stop offset="100%" stop-color="#a07e1f"/>
+    </linearGradient>
+
+    <!-- one mandala petal, pointing up from the centre (800,500) -->
+    <path id="petal"
+      d="M800,500 C758,398 770,300 800,236 C830,300 842,398 800,500 Z"
+      fill="none" stroke="url(#goldline)" stroke-width="1.4"/>
+
+    <!-- small lotus/paisley flourish for the corners -->
+    <g id="flourish">
+      <path d="M0,0 C70,10 120,55 120,120 C120,70 80,30 0,0 Z"
+        fill="none" stroke="url(#goldline)" stroke-width="2"/>
+      <path d="M12,14 C64,26 96,58 100,104"
+        fill="none" stroke="url(#goldline)" stroke-width="1.2" opacity="0.8"/>
+      <circle cx="18" cy="18" r="3" fill="#c9a227"/>
+    </g>
+  </defs>
+
+  <!-- base wash -->
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+
+  <!-- centred mandala -->
+  <g opacity="0.16">
+    <circle cx="800" cy="500" r="128" fill="none" stroke="url(#goldline)" stroke-width="1.2"/>
+    <circle cx="800" cy="500" r="188" fill="none" stroke="url(#goldline)" stroke-width="1" stroke-dasharray="2 7"/>
+    <circle cx="800" cy="500" r="268" fill="none" stroke="url(#goldline)" stroke-width="1.2"/>
+    <circle cx="800" cy="500" r="320" fill="none" stroke="url(#goldline)" stroke-width="0.8" stroke-dasharray="1 9"/>
+    <g>
+      <use href="#petal"/>
+      <use href="#petal" transform="rotate(22.5 800 500)"/>
+      <use href="#petal" transform="rotate(45 800 500)"/>
+      <use href="#petal" transform="rotate(67.5 800 500)"/>
+      <use href="#petal" transform="rotate(90 800 500)"/>
+      <use href="#petal" transform="rotate(112.5 800 500)"/>
+      <use href="#petal" transform="rotate(135 800 500)"/>
+      <use href="#petal" transform="rotate(157.5 800 500)"/>
+      <use href="#petal" transform="rotate(180 800 500)"/>
+      <use href="#petal" transform="rotate(202.5 800 500)"/>
+      <use href="#petal" transform="rotate(225 800 500)"/>
+      <use href="#petal" transform="rotate(247.5 800 500)"/>
+      <use href="#petal" transform="rotate(270 800 500)"/>
+      <use href="#petal" transform="rotate(292.5 800 500)"/>
+      <use href="#petal" transform="rotate(315 800 500)"/>
+      <use href="#petal" transform="rotate(337.5 800 500)"/>
+    </g>
+  </g>
+
+  <!-- corner flourishes -->
+  <g opacity="0.22">
+    <use href="#flourish" transform="translate(40,40)"/>
+    <use href="#flourish" transform="translate(1560,40) scale(-1,1)"/>
+    <use href="#flourish" transform="translate(40,960) scale(1,-1)"/>
+    <use href="#flourish" transform="translate(1560,960) scale(-1,-1)"/>
+  </g>
+
+  <!-- faint hanging-toran dots along the top -->
+  <g opacity="0.18" fill="#c9a227">
+    <circle cx="500" cy="18" r="3"/><circle cx="560" cy="18" r="3"/>
+    <circle cx="620" cy="18" r="3"/><circle cx="680" cy="18" r="3"/>
+    <circle cx="740" cy="18" r="3"/><circle cx="800" cy="18" r="3"/>
+    <circle cx="860" cy="18" r="3"/><circle cx="920" cy="18" r="3"/>
+    <circle cx="980" cy="18" r="3"/><circle cx="1040" cy="18" r="3"/>
+    <circle cx="1100" cy="18" r="3"/>
+  </g>
+</svg>
