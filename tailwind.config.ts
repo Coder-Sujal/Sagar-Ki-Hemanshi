@@ -5,11 +5,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ivory: { DEFAULT: "#fdfbf7", deep: "#f6efe3" },
-        champagne: "#f0e6d2",
+        // Warm Indian palette: cream → sandalwood → soft skin/peach-beige
+        ivory: { DEFAULT: "#f8ecdc", deep: "#f1dcc3" },
+        champagne: "#e9cfae",
         gold: { DEFAULT: "#c9a227", bright: "#d4af37", deep: "#a07e1f" },
         maroon: "#7b2d26",
         ink: "#2b2420",
+      },
+      keyframes: {
+        "scroll-cue": {
+          "0%": { transform: "translateY(-100%)" },
+          "100%": { transform: "translateY(200%)" },
+        },
+      },
+      animation: {
+        "scroll-cue": "scroll-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite",
       },
       fontFamily: {
         serif: ["var(--font-cormorant)", "ui-serif", "Georgia", "serif"],

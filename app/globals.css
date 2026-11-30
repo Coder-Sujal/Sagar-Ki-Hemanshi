@@ -3,10 +3,10 @@
 @tailwind utilities;
 
 :root {
-  /* White & gold wedding palette */
-  --ivory: #fdfbf7;
-  --ivory-deep: #f6efe3;
-  --champagne: #f0e6d2;
+  /* Warm cream & gold Indian wedding palette */
+  --ivory: #f8ecdc;      /* warm cream */
+  --ivory-deep: #f1dcc3; /* sandalwood */
+  --champagne: #e9cfae;  /* soft skin / peach-beige */
   --gold: #c9a227;
   --gold-bright: #d4af37;
   --gold-deep: #a07e1f;

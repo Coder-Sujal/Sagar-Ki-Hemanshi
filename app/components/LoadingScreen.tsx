@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import styles from "./LoadingScreen.module.css";
+import { isIntroDone, markIntroDone } from "./intro";
 
 const PLAY_TIME = 7800; // the last animation ends at ~6.2s, then the finished card holds
 const FADE_TIME = 900;
@@ -88,10 +89,17 @@ type Phase = "playing" | "leaving" | "done";
 export default function LoadingScreen() {
   const [phase, setPhase] = useState<Phase>("playing");
 
+  // Tell the hero to start its video. Called directly inside the Skip click
+  // so the browser treats it as a user gesture and allows sound.
+  const leave = () => {
+    if (!isIntroDone()) markIntroDone();
+    setPhase("leaving");
+  };
+
   useEffect(() => {
     if (phase === "playing") {
       const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const t = setTimeout(() => setPhase("leaving"), reduced ? 2500 : PLAY_TIME);
+      const t = setTimeout(() => leave(), reduced ? 2500 : PLAY_TIME);
       return () => clearTimeout(t);
     }
     if (phase === "leaving") {
@@ -150,7 +158,7 @@ export default function LoadingScreen() {
         invite you to celebrate their wedding
       </p>
 
-      <button type="button" className={styles.skip} onClick={() => setPhase("leaving")}>
+      <button type="button" className={styles.skip} onClick={leave}>
         Skip
       </button>
     </div>
