@@ -1,0 +1,114 @@
+.welcome {
+  overflow-x: clip;
+  padding-top: 78px;
+}
+.welcome > :not(.floral):not(:global(.torn)) {
+  position: relative;
+  z-index: 1;
+}
+
+.floral {
+  position: absolute;
+  z-index: 0;
+  width: 62%;
+  height: auto;
+  pointer-events: none;
+  animation: sway 9s ease-in-out infinite alternate;
+}
+.topLeft {
+  top: -6px;
+  left: -14%;
+  transform-origin: 0 0;
+}
+.bottomRight {
+  bottom: -10px;
+  right: -14%;
+  transform: rotate(180deg);
+  transform-origin: 100% 100%;
+}
+@keyframes sway {
+  from { rotate: 0deg; }
+  to { rotate: 1.8deg; }
+}
+
+.shubh {
+  margin: 0;
+  color: var(--rani);
+  font-size: 17px;
+}
+.blessing {
+  max-width: 32ch;
+  margin: 14px auto 18px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.parents {
+  display: grid;
+  gap: 14px;
+  margin: 0 auto 18px;
+}
+.parents b {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  border-bottom: 1px dashed var(--gold);
+}
+.parents span {
+  display: block;
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.request {
+  max-width: 30ch;
+  margin: 0 auto;
+}
+
+.cdCaption {
+  margin: 34px 0 0;
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.cd {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 360px;
+  margin: 30px auto 0;
+}
+.cd > div {
+  display: grid;
+  justify-items: center;
+  padding-block: 4px;
+  border-left: 1px solid var(--line);
+}
+.cd > div:first-child {
+  border-left: 0;
+}
+.cd b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--olive-deep);
+}
+.cd span {
+  font-family: var(--display);
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.tick {
+  animation: tick 0.45s ease;
+}
+@keyframes tick {
+  from { transform: translateY(-6px); opacity: 0.3; }
+  to { transform: none; opacity: 1; }
+}

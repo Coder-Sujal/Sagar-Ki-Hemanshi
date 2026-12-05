@@ -1,0 +1,100 @@
+.tl {
+  position: relative;
+  display: grid;
+  gap: 26px;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.tl::before,
+.tl::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--line);
+  transform: translateX(-50%);
+}
+.tl::after {
+  width: 1.5px;
+  background: var(--olive);
+  transform-origin: top;
+  transform: translateX(-50%) scaleY(var(--progress, 0));
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 28px 1fr;
+  align-items: center;
+}
+.txt {
+  padding-right: 14px;
+  text-align: right;
+}
+.icon {
+  justify-self: start;
+  padding-left: 14px;
+  color: var(--olive-deep);
+}
+.icon :global(.ic) {
+  width: 38px;
+  height: 38px;
+  stroke-width: 1.1;
+}
+.dot {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 1.5px var(--olive);
+  transition: background 0.4s, transform 0.4s;
+}
+.row[data-lit] .dot {
+  background: var(--olive);
+  transform: scale(1.25);
+}
+.row:nth-child(even) .txt {
+  order: 3;
+  padding: 0 0 0 14px;
+  text-align: left;
+}
+.row:nth-child(even) .dot {
+  order: 2;
+}
+.row:nth-child(even) .icon {
+  order: 1;
+  justify-self: end;
+  padding: 0 14px 0 0;
+}
+
+.time {
+  display: block;
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.txt b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.note {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}

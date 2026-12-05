@@ -1,0 +1,127 @@
+.player {
+  max-width: 340px;
+  margin: 34px auto 0;
+  padding: 18px 20px 16px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line), 0 18px 30px -24px rgba(60, 50, 20, 0.5);
+}
+.player :global(.eyebrow) {
+  font-size: 10px;
+}
+.track {
+  margin: 2px 0 10px;
+  font-family: var(--script);
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--olive-deep);
+}
+.bar {
+  position: relative;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 3px;
+  background: var(--olive);
+  transition: width 0.5s linear;
+}
+.bar i::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: -4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--olive);
+}
+.times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--olive-deep);
+}
+.controls button {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+.controls button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.controls .play {
+  width: 54px;
+  height: 54px;
+  background: var(--olive);
+  color: var(--cream);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.controls .play:active {
+  transform: scale(0.94);
+}
+.play :global(.ic) {
+  fill: currentColor;
+  stroke: none;
+}
+
+.fab {
+  position: fixed;
+  z-index: 41;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  right: calc(max(0px, (100vw - var(--col)) / 2) + 14px + env(safe-area-inset-right, 0px));
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: rgba(250, 246, 238, 0.92);
+  color: var(--olive-deep);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.5);
+}
+@media (min-width: 640px) {
+  .fab {
+    top: 50px;
+  }
+}
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.eq i {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.on .eq i {
+  animation: eq 0.9s ease-in-out infinite alternate;
+}
+.on .eq i:nth-child(2) { animation-delay: -0.3s; }
+.on .eq i:nth-child(3) { animation-delay: -0.6s; }
+.on .eq i:nth-child(4) { animation-delay: -0.15s; }
+@keyframes eq {
+  from { height: 3px; }
+  to { height: 14px; }
+}

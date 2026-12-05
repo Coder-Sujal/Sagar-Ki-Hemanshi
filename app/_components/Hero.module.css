@@ -1,0 +1,62 @@
+.hero {
+  position: relative;
+}
+.frame {
+  overflow: hidden;
+}
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 832 / 1280;
+  object-fit: cover;
+  transform-origin: 50% 40%;
+  animation: kenburns 22s ease-out both;
+}
+@keyframes kenburns {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+
+.txt {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 46px var(--gr) 0 var(--gl);
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-align: center;
+  color: var(--olive-deep);
+}
+.txt > * {
+  animation: rise 1.2s var(--ease-out) both;
+}
+.txt > :nth-child(2) { animation-delay: 0.15s; }
+.txt > :nth-child(3) { animation-delay: 0.3s; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.txt :global(.eyebrow) {
+  color: var(--olive-deep);
+}
+.names {
+  margin: 6px 0 0;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(46px, 13.5vw, 64px);
+  line-height: 1.1;
+  text-shadow: 0 0 24px rgba(255, 250, 240, 0.9);
+}
+.names em {
+  font-style: normal;
+  font-size: 0.7em;
+  color: var(--gold);
+}
+.date {
+  margin: 0;
+  padding-left: 0.42em;
+  font-family: var(--display);
+  font-size: 15px;
+  letter-spacing: 0.42em;
+}

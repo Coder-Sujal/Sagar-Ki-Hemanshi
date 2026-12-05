@@ -1,43 +1,58 @@
-import type { Metadata } from "next";
-import { Cormorant_Garamond, Dancing_Script, Great_Vibes, Mulish } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bodoni_Moda, Great_Vibes, Lora, Tiro_Devanagari_Hindi } from "next/font/google";
 import "./globals.css";
 
-const serif = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-});
-
 const script = Great_Vibes({
-  variable: "--font-great-vibes",
+  variable: "--font-script",
   subsets: ["latin"],
   weight: "400",
 });
 
-const playful = Dancing_Script({
-  variable: "--font-dancing",
+const display = Bodoni_Moda({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
-const sans = Mulish({
-  variable: "--font-mulish",
+const body = Lora({
+  variable: "--font-body",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+});
+
+const deva = Tiro_Devanagari_Hindi({
+  variable: "--font-deva",
+  subsets: ["devanagari"],
+  weight: "400",
+  preload: false,
 });
 
 export const metadata: Metadata = {
-  title: "Sagar weds Hemanshi",
-  description: "Join us in celebrating the wedding of Sagar & Hemanshi.",
+  title: "Sagar & Hemanshi · 13 February 2027",
+  description:
+    "You are invited to the wedding celebrations of Sagar and Hemanshi in Udaipur, 11–14 February 2027.",
+  openGraph: {
+    title: "Sagar & Hemanshi are getting married",
+    description: "Four days of haldi, mehendi, sangeet and pheras in Udaipur, 11–14 February 2027.",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#3d4626",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${serif.variable} ${script.variable} ${playful.variable} ${sans.variable} h-full antialiased`}
+      className={`${script.variable} ${display.variable} ${body.variable} ${deva.variable}`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

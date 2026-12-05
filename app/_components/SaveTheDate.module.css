@@ -1,0 +1,114 @@
+.std {
+  background: var(--olive);
+  color: var(--cream);
+}
+.std :global(.eyebrow) {
+  color: rgba(247, 242, 229, 0.75);
+}
+.title {
+  margin: 4px 0 18px;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 1.1;
+}
+.bigDate {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  max-width: 340px;
+  margin: 0 auto;
+}
+.bigDate span {
+  padding: 6px 0;
+  border-block: 1px solid rgba(247, 242, 229, 0.4);
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.bigDate b {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: 84px;
+  line-height: 0.9;
+  color: var(--gold-light);
+}
+.month {
+  margin: 12px 0 22px;
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+
+.cal {
+  max-width: 340px;
+  margin: 0 auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(247, 242, 229, 0.22);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.dow {
+  padding-bottom: 8px;
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  opacity: 0.65;
+}
+.d {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+.ev::after {
+  content: "";
+  position: absolute;
+  bottom: 10%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--marigold);
+}
+.big {
+  color: var(--rani);
+  font-weight: 600;
+}
+.big :global(.ic) {
+  position: absolute;
+  inset: -3px;
+  width: calc(100% + 6px);
+  height: calc(100% + 6px);
+  fill: var(--blush);
+  stroke: none;
+  z-index: 0;
+  animation: beat 1.8s ease-in-out infinite;
+}
+.big .num {
+  position: relative;
+  z-index: 1;
+  margin-top: -2px;
+}
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.14); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.08); }
+}
+
+.add {
+  margin-top: 26px;
+  background: var(--cream);
+  color: var(--olive-deep);
+}
+.add:hover {
+  background: #fff;
+}

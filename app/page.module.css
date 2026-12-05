@@ -1,0 +1,17 @@
+/* The invitation column: full width on phones, a floating card on wider screens. */
+.site {
+  position: relative;
+  max-width: var(--col);
+  margin-inline: auto;
+  overflow: clip;
+  background-color: var(--paper);
+  background-image: var(--noise);
+}
+@media (min-width: 640px) {
+  .site {
+    z-index: 1;
+    margin-block: 36px;
+    border-radius: 32px;
+    box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+}

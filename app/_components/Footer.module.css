@@ -1,0 +1,56 @@
+.foot {
+  overflow-x: clip;
+  padding-top: 110px;
+  /* leaves room for the bottom dock */
+  padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+}
+.foot > :not(.floral) {
+  position: relative;
+  z-index: 1;
+}
+.floral {
+  position: absolute;
+  z-index: 0;
+  width: 58%;
+  height: auto;
+  pointer-events: none;
+}
+.topRight {
+  top: -10px;
+  right: -16%;
+  transform: scaleX(-1);
+}
+.bottomLeft {
+  bottom: 20px;
+  left: -18%;
+  transform: rotate(-90deg);
+  transform-origin: 0 100%;
+}
+.thanks {
+  margin: 0;
+  font-size: 22px;
+  color: var(--rani);
+}
+.foot :global(.eyebrow) {
+  display: block;
+  margin-top: 6px;
+}
+.names {
+  margin: 10px 0 4px;
+  font-family: var(--script);
+  font-size: 56px;
+  line-height: 1.1;
+  color: var(--olive-deep);
+}
+.names em {
+  font-style: normal;
+  font-size: 0.7em;
+  color: var(--gold);
+}
+.date {
+  margin: 0;
+  padding-left: 0.42em;
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.42em;
+}
