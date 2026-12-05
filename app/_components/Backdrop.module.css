@@ -56,5 +56,5 @@
   margin: 0;
   font-family: var(--display);
   font-size: 15px;
-  letter-spacing: 0.4em;
+  letter-spacing: calc(0.4em * var(--track));
 }

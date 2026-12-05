@@ -1,0 +1,39 @@
+/* Mirrors the music button, which sits in the top-right corner of the column. */
+.pill {
+  position: fixed;
+  z-index: 41;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  left: calc(max(0px, (100vw - var(--col)) / 2) + 14px + env(safe-area-inset-left, 0px));
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 17px 0 13px;
+  border-radius: 999px;
+  background: rgba(250, 246, 238, 0.92);
+  color: var(--olive-deep);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.5);
+  text-decoration: none;
+  /*
+   * The phone's own Gujarati font draws "ગુજરાતી" on the English page,
+   * so English visitors never download the Gujarati web fonts.
+   */
+  font-family: var(--font-display), "Nirmala UI", "Shruti", "Noto Sans Gujarati", "Gujarati Sangam MN", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background 0.3s, transform 0.3s var(--ease-out);
+}
+.pill:active {
+  transform: scale(0.96);
+}
+.pill :global(.ic) {
+  width: 18px;
+  height: 18px;
+  color: var(--gold);
+}
+@media (hover: hover) {
+  .pill:hover {
+    background: var(--card);
+  }
+}

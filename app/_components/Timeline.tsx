@@ -2,12 +2,11 @@
 
 import { useEffect, useRef } from "react";
 
-import { weddingDay } from "../_data/wedding";
 import { Icon } from "./Icon";
 import styles from "./Timeline.module.css";
 
 /** Alternating timeline whose centre line draws itself as you scroll. */
-export default function Timeline() {
+export default function Timeline({ items }: { items: { icon: string; time: string; title: string; note: string }[] }) {
   const list = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
@@ -41,8 +40,8 @@ export default function Timeline() {
 
   return (
     <ol className={styles.tl} ref={list}>
-      {weddingDay.map((item) => (
-        <li key={item.title} className={styles.row} data-reveal="">
+      {items.map((item) => (
+        <li key={item.icon} className={styles.row} data-reveal="">
           <div className={styles.txt}>
             <span className={styles.time}>{item.time}</span>
             <b>{item.title}</b>

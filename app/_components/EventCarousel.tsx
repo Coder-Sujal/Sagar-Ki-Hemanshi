@@ -1,14 +1,39 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-import { celebrationDays, celebrations, wedding } from "../_data/wedding";
 import { cx, prefersReducedMotion } from "../_lib/utils";
 import styles from "./Events.module.css";
 
+type Card = {
+  id: string;
+  image: StaticImageData;
+  swatches: string[];
+  tone: string;
+  name: string;
+  sub: string;
+  day: string;
+  time: string;
+  venue: string;
+  blurb: string;
+  wear: string;
+};
+
 /** Swipeable celebration cards with day chips above and progress dots below. */
-export default function EventCarousel() {
+export default function EventCarousel({
+  items,
+  days,
+  chipsAria,
+  viewLocation,
+  mapsUrl,
+}: {
+  items: Card[];
+  days: { label: string; first: number }[];
+  chipsAria: string;
+  viewLocation: string;
+  mapsUrl: string;
+}) {
   const rail = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLElement | null)[]>([]);
   const [active, setActive] = useState(0);
@@ -51,12 +76,12 @@ export default function EventCarousel() {
     });
   }
 
-  const activeDay = celebrationDays.reduce((day, d, i) => (active >= d.first ? i : day), 0);
+  const activeDay = days.reduce((day, d, i) => (active >= d.first ? i : day), 0);
 
   return (
     <>
-      <div className={styles.chips} role="tablist" aria-label="Jump to a day">
-        {celebrationDays.map((d, i) => (
+      <div className={styles.chips} role="tablist" aria-label={chipsAria}>
+        {days.map((d, i) => (
           <button
             key={d.label}
             type="button"
@@ -71,9 +96,9 @@ export default function EventCarousel() {
       </div>
 
       <div className={styles.rail} ref={rail}>
-        {celebrations.map((c, i) => (
+        {items.map((c, i) => (
           <article
-            key={c.name}
+            key={c.id}
             ref={(node) => {
               cards.current[i] = node;
             }}
@@ -89,7 +114,7 @@ export default function EventCarousel() {
             </div>
             <span className={styles.day}>{c.day}</span>
             <h3>{c.name}</h3>
-            <span className={cx("deva", styles.deva)}>{c.deva}</span>
+            <span className={cx("deva", styles.deva)}>{c.sub}</span>
             <span className={styles.time}>{c.time}</span>
             <span className={styles.venue}>{c.venue}</span>
             <p>{c.blurb}</p>
@@ -99,16 +124,16 @@ export default function EventCarousel() {
               ))}
               {c.wear}
             </span>
-            <a className="btn btn-line" href={wedding.venue.mapsUrl} target="_blank" rel="noopener">
-              View location
+            <a className="btn btn-line" href={mapsUrl} target="_blank" rel="noopener">
+              {viewLocation}
             </a>
           </article>
         ))}
       </div>
 
       <div className={styles.dots} aria-hidden="true">
-        {celebrations.map((c, i) => (
-          <i key={c.name} className={cx(i === active && styles.dotOn)} />
+        {items.map((c, i) => (
+          <i key={c.id} className={cx(i === active && styles.dotOn)} />
         ))}
       </div>
     </>

@@ -72,7 +72,7 @@
   margin: 0;
   color: var(--gold-light);
   font-size: 16px;
-  letter-spacing: 0.04em;
+  letter-spacing: calc(0.04em * var(--track));
 }
 .inner :global(.eyebrow) {
   margin-top: 10px;
@@ -129,7 +129,7 @@
 .envCard :global(.eyebrow) {
   margin: 0;
   font-size: 8.5px;
-  letter-spacing: 0.26em;
+  letter-spacing: calc(0.26em * var(--track));
   color: var(--ink-soft);
 }
 .envCard b {
@@ -141,7 +141,7 @@
 .envCard span:last-child {
   font-family: var(--display);
   font-size: 10px;
-  letter-spacing: 0.3em;
+  letter-spacing: calc(0.3em * var(--track));
 }
 .envPocket {
   position: absolute;
@@ -213,7 +213,7 @@
   margin: 0;
   font-family: var(--display);
   font-size: 11px;
-  letter-spacing: 0.26em;
+  letter-spacing: calc(0.26em * var(--track));
   text-transform: uppercase;
   color: rgba(247, 242, 229, 0.85);
 }

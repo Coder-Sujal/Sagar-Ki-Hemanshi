@@ -1,34 +1,39 @@
 import Image from "next/image";
 
 import dress from "../_assets/dress.webp";
-import { palette } from "../_data/wedding";
+import { getDictionary } from "../_data/dictionary";
+import { celebrations, palette, wedding } from "../_data/wedding";
 import { cx } from "../_lib/utils";
 import EventCarousel from "./EventCarousel";
 import styles from "./Events.module.css";
 import SectionHead from "./SectionHead";
 import Torn from "./Torn";
 
-export default function Events() {
+export default async function Events() {
+  const t = await getDictionary();
+  const { dress: d } = t.events;
+
   return (
     <section className={cx("sec", styles.events)} id="events" aria-labelledby="events-title">
-      <SectionHead
-        id="events-title"
-        eyebrow="Four days · Six celebrations"
-        title="Celebrations"
-        sub="swipe through the festivities"
+      <SectionHead id="events-title" eyebrow={t.events.eyebrow} title={t.events.title} sub={t.events.sub} />
+      <EventCarousel
+        items={celebrations.map((c) => ({ ...c, ...t.events.items[c.id] }))}
+        days={t.events.days}
+        chipsAria={t.events.chipsAria}
+        viewLocation={t.events.viewLocation}
+        mapsUrl={wedding.mapsUrl}
       />
-      <EventCarousel />
 
       <div className={styles.dress} data-reveal="">
-        <span className="eyebrow">Dress code</span>
-        <h3>Indian festive</h3>
-        <Image src={dress} alt="Watercolour of an ivory and sage sherwani beside a blush pink lehenga" sizes="(min-width: 640px) 440px, 90vw" />
-        <p>Embroidery, soft pastels and comfortable shoes. You will be dancing on grass and marble.</p>
-        <ul className={styles.palette} aria-label="Colours we love">
+        <span className="eyebrow">{d.eyebrow}</span>
+        <h3>{d.title}</h3>
+        <Image src={dress} alt={d.alt} sizes="(min-width: 640px) 440px, 90vw" />
+        <p>{d.text}</p>
+        <ul className={styles.palette} aria-label={d.paletteAria}>
           {palette.map((p) => (
-            <li key={p.name}>
+            <li key={p.id}>
               <i style={{ background: p.color }} />
-              {p.name}
+              {d.colours[p.id]}
             </li>
           ))}
         </ul>

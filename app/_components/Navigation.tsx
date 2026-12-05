@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-import { navItems } from "../_data/wedding";
 import { cx } from "../_lib/utils";
 import { Icon } from "./Icon";
 import styles from "./Navigation.module.css";
@@ -18,14 +17,21 @@ const SECTION_TO_NAV: Record<string, string> = {
   vows: "vows",
   story: "vows",
   venue: "venue",
-  rsvp: "rsvp",
-  share: "rsvp",
+  share: "venue",
 };
 
-const DOCK_ITEMS = navItems.filter((item) => item.id !== "vows");
+type NavItem = { id: string; icon: string; label: string; side: string };
 
 /** Bottom dock on phones, side menu on wide screens. Both highlight the section in view. */
-export default function Navigation() {
+export default function Navigation({
+  items,
+  sideAria,
+  dockAria,
+}: {
+  items: NavItem[];
+  sideAria: string;
+  dockAria: string;
+}) {
   const [current, setCurrent] = useState("home");
   const [showDock, setShowDock] = useState(false);
 
@@ -56,9 +62,9 @@ export default function Navigation() {
 
   return (
     <>
-      <nav className={styles.side} aria-label="Sections">
+      <nav className={styles.side} aria-label={sideAria}>
         <ul>
-          {navItems.map((item) => (
+          {items.map((item) => (
             <li key={item.id}>
               <a href={`#${item.id}`} className={cx(item.id === current && styles.on)} aria-current={item.id === current ? "true" : undefined}>
                 {item.side}
@@ -68,12 +74,12 @@ export default function Navigation() {
         </ul>
       </nav>
 
-      <nav className={cx(styles.dock, showDock && styles.show)} aria-label="Quick links">
-        {DOCK_ITEMS.map((item) => (
+      <nav className={cx(styles.dock, showDock && styles.show)} aria-label={dockAria}>
+        {items.map((item) => (
           <a
             key={item.id}
             href={`#${item.id}`}
-            className={cx(item.id === "rsvp" ? styles.cta : item.id === current && styles.on)}
+            className={cx(item.id === current && styles.on)}
             aria-current={item.id === current ? "true" : undefined}
             tabIndex={showDock ? undefined : -1}
           >

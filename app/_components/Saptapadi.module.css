@@ -22,18 +22,19 @@
   background: radial-gradient(90% 70% at 50% 75%, #fff8e8, var(--cream) 70%);
   box-shadow: inset 0 0 0 8px var(--cream), inset 0 0 0 9px rgba(176, 141, 76, 0.6), 0 30px 50px -30px rgba(0, 0, 0, 0.7);
 }
+/* The painting is centred on its own canvas, so centring the image centres the mandap and its fire. */
 .arch img {
   position: absolute;
   left: 50%;
   bottom: 4%;
-  width: 90%;
-  height: auto;
+  width: auto;
+  height: 86%;
   transform: translateX(-50%);
 }
 .agni {
   position: absolute;
   left: 50%;
-  bottom: 20%;
+  bottom: 9%;
   width: 70px;
   height: 70px;
   border-radius: 50%;
@@ -112,4 +113,9 @@
   font-size: 12.5px;
   font-style: italic;
   opacity: 0.6;
+}
+
+/* Light Gujarati text on the dark olive reads heavy at the regular weight. */
+:lang(gu) .vow p {
+  font-weight: 300;
 }

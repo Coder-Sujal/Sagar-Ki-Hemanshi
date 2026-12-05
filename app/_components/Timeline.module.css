@@ -77,7 +77,7 @@
   display: block;
   font-family: var(--display);
   font-size: 14px;
-  letter-spacing: 0.1em;
+  letter-spacing: calc(0.1em * var(--track));
   color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
@@ -87,7 +87,7 @@
   font-weight: 500;
   font-size: 12px;
   line-height: 1.4;
-  letter-spacing: 0.18em;
+  letter-spacing: calc(0.18em * var(--track));
   text-transform: uppercase;
 }
 .note {

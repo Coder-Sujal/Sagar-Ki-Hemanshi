@@ -1,0 +1,275 @@
+import type { Dictionary } from "./types";
+
+/* English. Items marked PLACEHOLDER still need the couple's real details. */
+const en: Dictionary = {
+  locale: "en",
+  // Written in the language it links to, so each guest recognises their own.
+  switcher: { to: "gu", label: "ગુજરાતી", aria: "આ આમંત્રણ ગુજરાતીમાં વાંચો" },
+  meta: {
+    title: "Sagar & Hemanshi · 16 February 2027",
+    description: "You are invited to the wedding celebrations of Sagar and Hemanshi in Udaipur, 14–16 February 2027.",
+    ogTitle: "Sagar & Hemanshi are getting married",
+    ogDescription: "Three days of mehendi, sangeet, garba and pheras in Udaipur, 14–16 February 2027.",
+  },
+
+  couple: { groom: "Sagar", bride: "Hemanshi" },
+  date: {
+    short: "16 · 02 · 2027",
+    weekday: "Tuesday",
+    day: "16",
+    month: "February",
+    year: "2027",
+    // PLACEHOLDER: city
+    city: "Udaipur, Rajasthan",
+  },
+
+  cover: {
+    aria: "Invitation",
+    ganesha: "Shri Ganesh",
+    invocation: "॥ श्री गणेशाय नमः ॥",
+    eyebrow: "Shubh Vivah · 16 February 2027",
+    title: "You’re invited",
+    to: "to the wedding celebrations of our children",
+    cardTitle: "Save the date",
+    sealAria: "Break the seal and open the invitation",
+    tap: "Tap the seal to open",
+    opened: "You are warmly invited",
+  },
+  hero: {
+    eyebrow: "We’re getting married",
+    alt: "Watercolour of a bride and groom on a marble terrace looking across the lake at a white palace",
+  },
+  welcome: {
+    aria: "Invitation from the families",
+    shubh: "॥ शुभ विवाह ॥",
+    blessing: "With the blessings of our grandparents and the love of our parents",
+    parents: {
+      groom: {
+        father: "Shri Jayantibhai Haribhai Chodvadiya",
+        mother: "Smt. Shardaben Jayantibhai Chodvadiya",
+        role: "parents of the groom",
+      },
+      // PLACEHOLDER: bride's parents
+      bride: { father: "Shri Bride’s Father", mother: "Smt. Bride’s Mother", role: "parents of the bride" },
+    },
+    request: "request the pleasure of your company as their children begin a life together",
+    countdownCaption: "Counting down to the pheras",
+    countdownAria: "Time until the pheras",
+    units: { d: "Days", h: "Hours", m: "Mins", s: "Secs" },
+  },
+  music: {
+    eyebrow: "Press play on our song",
+    track: "Tanpura for the pheras",
+    shuffle: "Shuffle",
+    previous: "Previous",
+    play: "Play",
+    pause: "Pause",
+    next: "Next",
+    repeat: "Repeat",
+    fabPlay: "Play music",
+    fabPause: "Pause music",
+  },
+  saveTheDate: {
+    eyebrow: "The big day",
+    title: "Save the date",
+    weekdays: ["S", "M", "T", "W", "T", "F", "S"],
+    weddingDayNote: ", the wedding day",
+    addToCalendar: "Add to calendar",
+    calendarTitle: "Sagar & Hemanshi’s Wedding",
+    calendarDetails: "Pheras at 6:30 PM IST",
+  },
+  events: {
+    eyebrow: "Three days · Seven celebrations",
+    title: "Celebrations",
+    sub: "swipe through the festivities",
+    chipsAria: "Jump to a day",
+    viewLocation: "View location",
+    days: [
+      { label: "Sun 14", first: 0 },
+      { label: "Mon 15", first: 2 },
+      { label: "Tue 16", first: 5 },
+    ],
+    // PLACEHOLDER: venues, descriptions, and the times of the Baraat and Vivah
+    items: {
+      mehendi: {
+        name: "Mehendi",
+        sub: "मेहंदी",
+        day: "Sun · 14 Feb",
+        time: "4:00 PM",
+        venue: "Bagh Garden Lawns",
+        blurb: "Henna, folk songs and chai under the trees. Sagar’s name is hidden in the bride’s mehendi.",
+        wear: "Shades of green",
+      },
+      sangeet: {
+        name: "Sangeet",
+        sub: "संगीत",
+        day: "Sun · 14 Feb",
+        time: "9:00 PM",
+        venue: "Durbar Hall",
+        blurb: "Both families have rehearsed for months. Expect Bollywood, folk songs and one very ambitious uncle.",
+        wear: "Jewel tones & sequins",
+      },
+      mandapMuhurt: {
+        name: "Mandap Muhurt",
+        sub: "मंडप मुहूर्त",
+        day: "Mon · 15 Feb",
+        time: "10:00 AM",
+        venue: "Family home",
+        blurb: "Ganesh puja, painted clay pots and rice: the first pillar of the mandap goes up and the wedding rituals begin.",
+        wear: "Traditional · reds & yellows",
+      },
+      haldi: {
+        name: "Haldi",
+        sub: "हल्दी",
+        day: "Mon · 15 Feb",
+        time: "4:00 PM",
+        venue: "The Courtyard",
+        blurb: "Turmeric, laughter and a little mess. Wear something you don’t mind turning yellow.",
+        wear: "Yellow & white",
+      },
+      garba: {
+        name: "Garba Night",
+        sub: "गरबा",
+        day: "Mon · 15 Feb",
+        time: "9:00 PM",
+        venue: "Lakeside Lawns",
+        blurb: "Dhol, dandiya and circles of garba until late. Bring your best steps and your favourite chaniya choli.",
+        wear: "Chaniya choli & kediyu",
+      },
+      baraat: {
+        name: "Baraat",
+        sub: "बारात",
+        day: "Tue · 16 Feb",
+        time: "4:00 PM",
+        venue: "From Lake Gate",
+        blurb: "Dhol, a decorated ghodi and the groom’s side dancing all the way to the mandap.",
+        wear: "Pastels · safas provided",
+      },
+      vivah: {
+        name: "Vivah",
+        sub: "विवाह",
+        day: "Tue · 16 Feb",
+        time: "6:30 PM",
+        venue: "Lakeside Mandap",
+        blurb: "Pheras around the sacred fire, the seven vows and sindoor. Please be seated by 6:15 PM.",
+        wear: "Reds, pinks & gold",
+      },
+    },
+    dress: {
+      eyebrow: "Dress code",
+      title: "Indian festive",
+      alt: "Watercolour of an ivory and sage sherwani beside a blush pink lehenga",
+      text: "Embroidery, soft pastels and comfortable shoes. You will be dancing on grass and marble.",
+      paletteAria: "Colours we love",
+      colours: { sage: "Sage", blush: "Blush", ivory: "Ivory", marigold: "Marigold", rani: "Rani" },
+    },
+  },
+  day: {
+    eyebrow: "Tuesday · 16 February",
+    title: "The Wedding Day",
+    sub: "from baraat to vidaai",
+    // PLACEHOLDER: times
+    items: {
+      safa: { time: "3:30 PM", title: "Safa tying", note: "Lake Gate" },
+      drum: { time: "4:00 PM", title: "Baraat", note: "Dhol & dancing" },
+      garland: { time: "5:30 PM", title: "Jaimala", note: "Garlands exchanged" },
+      agni: { time: "6:30 PM", title: "Pheras", note: "Shubh muhurat" },
+      thali: { time: "8:30 PM", title: "Dinner", note: "Rajasthani thali" },
+      doli: { time: "11:00 PM", title: "Vidaai", note: "A happy farewell" },
+    },
+  },
+  vows: {
+    eyebrow: "सप्तपदी · Saptapadi",
+    title: "Seven Vows",
+    sub: "seven steps around the sacred fire",
+    alt: "Watercolour of a mandap draped in blush fabric and marigolds around a small sacred fire",
+    listAria: "The seven vows",
+    stepLabel: "Vow {n}: {title}",
+    hint: "Vow {n} of 7 · tap a number to read another",
+    items: [
+      { numeral: "१", deva: "पहला फेरा", title: "For nourishment", text: "We promise to provide for our home and share every meal, in plenty and in lean seasons." },
+      { numeral: "२", deva: "दूसरा फेरा", title: "For strength", text: "We promise to grow strong together in body, mind and spirit, and to hold each other up." },
+      { numeral: "३", deva: "तीसरा फेरा", title: "For prosperity", text: "We promise to earn honestly, spend wisely and share what we have." },
+      { numeral: "४", deva: "चौथा फेरा", title: "For happiness", text: "We promise joy, respect and understanding, and to treat each other’s families as our own." },
+      { numeral: "५", deva: "पाँचवाँ फेरा", title: "For family", text: "We promise to care for the elders who raised us and the children who may fill our home." },
+      { numeral: "६", deva: "छठा फेरा", title: "For health", text: "We promise to walk through every season together and look after each other." },
+      { numeral: "७", deva: "सातवाँ फेरा", title: "For friendship", text: "We promise to be lifelong companions and best friends in every step that follows." },
+    ],
+  },
+  story: {
+    eyebrow: "How it began",
+    title: "Our Story",
+    alt: "Watercolour of a couple dancing garba with dandiya sticks under marigolds and lanterns",
+    // PLACEHOLDER: the couple's real story
+    items: [
+      {
+        year: "2021",
+        title: "One missed step",
+        text: "A crowded Navratri garba ground in Ahmedabad. Hemanshi laughed, Sagar said he did it on purpose, and they kept talking long after the music stopped.",
+      },
+      {
+        year: "2025",
+        title: "The question",
+        text: "Sunrise at the ghats, both families hiding nearby. Hemanshi said yes before Sagar finished the sentence.",
+      },
+      {
+        year: "2027",
+        title: "Seven steps",
+        text: "Now we walk around the sacred fire, and we want everyone who brought us here beside us.",
+      },
+    ],
+  },
+  venue: {
+    eyebrow: "Where to find us",
+    title: "The Venue",
+    alt: "Watercolour of a white lake palace with domes reflected in calm water",
+    // PLACEHOLDER: venue
+    name: "Haveli Rangmahal",
+    address: "Lakeside Road, near Lake Pichola, Udaipur, Rajasthan 313001",
+    openMaps: "Open in Maps",
+    faq: {
+      plane: {
+        title: "Getting there",
+        body: "Maharana Pratap Airport (UDR) is about 25 minutes away. We'll run pickups on 13 and 14 February.",
+      },
+      bed: {
+        title: "Where to stay",
+        body: "Rooms are held for family and friends at the haveli. Mention the wedding when you call to book.",
+      },
+      sun: {
+        title: "Weather",
+        body: "February days are warm, around 26°C, and nights cool to about 12°C. Bring a shawl for the evenings.",
+      },
+      "phone-off": {
+        title: "Unplugged pheras",
+        body: "Our photographers have the ceremony covered. Please keep phones away during the pheras.",
+      },
+      child: { title: "Little ones", body: "Children are welcome at every event. There's a play corner at the Sangeet." },
+      leaf: { title: "Food", body: "Every meal is vegetarian. Jain and no onion-garlic plates are available on request." },
+    },
+  },
+  share: {
+    aria: "Share and shagun",
+    title: "Share the love",
+    text: "Tag your photos and stories so we can see the days through your eyes.",
+    copied: "Copied",
+    selected: "Selected. Copy it from your keyboard menu.",
+    giftTitle: "Shagun",
+    giftText: "Your presence is the greatest gift. If you wish to bless us, a shagun box will be kept at the wedding.",
+  },
+  footer: { thanks: "धन्यवाद", line: "We can’t wait to celebrate with you" },
+  backdrop: { eyebrow: "The wedding of" },
+  nav: {
+    sideAria: "Sections",
+    dockAria: "Quick links",
+    items: {
+      home: { label: "Home", side: "Welcome" },
+      events: { label: "Events", side: "Celebrations" },
+      day: { label: "The day", side: "The day" },
+      vows: { label: "Vows", side: "Seven vows" },
+      venue: { label: "Venue", side: "Venue" },
+    },
+  },
+};
+
+export default en;

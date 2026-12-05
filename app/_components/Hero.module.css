@@ -55,8 +55,12 @@
 }
 .date {
   margin: 0;
-  padding-left: 0.42em;
+  padding-left: calc(0.42em * var(--track));
   font-family: var(--display);
   font-size: 15px;
-  letter-spacing: 0.42em;
+  letter-spacing: calc(0.42em * var(--track));
+}
+/* Great Vibes' ampersand leans into the next word when that word is Gujarati. */
+:lang(gu) .names em {
+  margin-inline: 0.08em 0.16em;
 }

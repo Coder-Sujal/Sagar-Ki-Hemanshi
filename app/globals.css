@@ -23,10 +23,17 @@
   --line: #e3d8c2;
   --cream: #f7f2e5;
 
-  --script: var(--font-script), "Snell Roundhand", "Apple Chancery", cursive;
-  --display: var(--font-display), "Didot", "Bodoni 72", Georgia, serif;
-  --body: var(--font-body), Georgia, "Times New Roman", serif;
-  --deva: var(--font-deva), "Noto Serif Devanagari", "Mangal", serif;
+  /*
+   * Each role pairs a Latin face with a Gujarati one. The Gujarati faces are limited to the
+   * Gujarati Unicode block, so Latin text (dates, the hashtag) keeps the Latin face and
+   * the Gujarati files only download on a page that actually contains Gujarati.
+   */
+  --script: var(--font-gu-script), var(--font-script), "Snell Roundhand", "Apple Chancery", cursive;
+  --display: var(--font-gu-display), var(--font-display), "Didot", "Bodoni 72", Georgia, serif;
+  --body: var(--font-gu-body), var(--font-body), Georgia, "Times New Roman", serif;
+  --deva: var(--font-deva), var(--font-gu-display), "Noto Serif Devanagari", "Mangal", serif;
+  /* Multiplies every letter-spacing: wide tracking suits Latin capitals, not Gujarati. */
+  --track: 1;
 
   --col: 480px;
   --gl: max(22px, env(safe-area-inset-left, 0px));
@@ -36,6 +43,26 @@
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   color-scheme: light;
+}
+
+/* Gujarati: tighter tracking, and upright letters where English is set in italic. */
+:root:lang(gu) {
+  --track: 0.3;
+  font-synthesis-style: none;
+}
+/*
+ * Gujarati has no capitals to carry the small spaced labels, and Farsan is a much fuller
+ * script than Great Vibes, so the label and heading sizes are rebalanced for it.
+ */
+:root:lang(gu) .eyebrow {
+  font-size: 12.5px;
+}
+:root:lang(gu) .head h2 {
+  font-size: 25px;
+  font-weight: 600;
+}
+:root:lang(gu) .head .sub {
+  font-size: 23px;
 }
 
 html {
@@ -87,7 +114,7 @@ a {
   font-family: var(--display);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: calc(0.3em * var(--track));
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -112,11 +139,11 @@ a {
 }
 .head h2 {
   margin: 0;
-  padding-left: 0.26em;
+  padding-left: calc(0.26em * var(--track));
   font-family: var(--display);
   font-weight: 400;
   font-size: 21px;
-  letter-spacing: 0.26em;
+  letter-spacing: calc(0.26em * var(--track));
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -143,7 +170,7 @@ a {
   font-family: var(--display);
   font-size: 11.5px;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: calc(0.22em * var(--track));
   text-transform: uppercase;
   text-decoration: none;
   transition: transform 0.25s, background 0.25s, color 0.25s, box-shadow 0.25s;

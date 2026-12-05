@@ -1,5 +1,10 @@
+/*
+ * Both florals are corner sprays: the painting runs off two edges of the image.
+ * Those cut edges must sit exactly on the footer's edges, which clip them,
+ * or they show as hard straight lines through the flowers.
+ */
 .foot {
-  overflow-x: clip;
+  overflow: clip;
   padding-top: 110px;
   /* leaves room for the bottom dock */
   padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
@@ -15,16 +20,17 @@
   height: auto;
   pointer-events: none;
 }
+/* Mirrored so the cut edges face top and right. The torn edge of the section above covers the top. */
 .topRight {
-  top: -10px;
+  top: 0;
   right: -16%;
   transform: scaleX(-1);
 }
+/* Turned a quarter about its centre so the cut edges face left and bottom. */
 .bottomLeft {
-  bottom: 20px;
+  bottom: 0;
   left: -18%;
   transform: rotate(-90deg);
-  transform-origin: 0 100%;
 }
 .thanks {
   margin: 0;
@@ -49,8 +55,12 @@
 }
 .date {
   margin: 0;
-  padding-left: 0.42em;
+  padding-left: calc(0.42em * var(--track));
   font-family: var(--display);
   font-size: 13px;
-  letter-spacing: 0.42em;
+  letter-spacing: calc(0.42em * var(--track));
+}
+/* Great Vibes' ampersand leans into the next word when that word is Gujarati. */
+:lang(gu) .names em {
+  margin-inline: 0.08em 0.16em;
 }

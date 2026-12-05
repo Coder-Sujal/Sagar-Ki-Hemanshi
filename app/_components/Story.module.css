@@ -32,7 +32,7 @@
   font-family: var(--display);
   font-weight: 500;
   font-size: 12px;
-  letter-spacing: 0.18em;
+  letter-spacing: calc(0.18em * var(--track));
   text-transform: uppercase;
 }
 .miles p {

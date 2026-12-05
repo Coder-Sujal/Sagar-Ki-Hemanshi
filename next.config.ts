@@ -9,6 +9,13 @@ const nextConfig: NextConfig = {
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
+  // The invitation lives in app/[lang]. English keeps the plain address `/`; Gujarati is at `/gu`.
+  async rewrites() {
+    return [{ source: "/", destination: "/en" }];
+  },
+  async redirects() {
+    return [{ source: "/en", destination: "/", permanent: false }];
+  },
 };
 
 export default nextConfig;

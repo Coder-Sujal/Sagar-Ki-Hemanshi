@@ -49,7 +49,7 @@
   font-family: var(--display);
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: calc(0.16em * var(--track));
   text-transform: uppercase;
 }
 .faq summary::-webkit-details-marker {

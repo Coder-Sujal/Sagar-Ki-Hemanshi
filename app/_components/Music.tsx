@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
+import { localeDigits, type Locale } from "../_lib/locale";
 import { cx } from "../_lib/utils";
 import { Icon } from "./Icon";
 import styles from "./Music.module.css";
@@ -109,8 +110,19 @@ function useMusic() {
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
+type PlayerLabels = {
+  eyebrow: string;
+  track: string;
+  shuffle: string;
+  previous: string;
+  play: string;
+  pause: string;
+  next: string;
+  repeat: string;
+};
+
 /** The "press play on our song" card from the welcome section. */
-export function Player() {
+export function Player({ labels, locale }: { labels: PlayerLabels; locale: Locale }) {
   const { playing, toggle, elapsed } = useMusic();
   const [seconds, setSeconds] = useState(0);
 
@@ -122,29 +134,29 @@ export function Player() {
 
   return (
     <div className={styles.player} data-reveal="">
-      <span className="eyebrow">Press play on our song</span>
-      <p className={styles.track}>Tanpura for the pheras</p>
+      <span className="eyebrow">{labels.eyebrow}</span>
+      <p className={styles.track}>{labels.track}</p>
       <div className={styles.bar}>
         <i style={{ width: `${(seconds / TRACK_SECONDS) * 100}%` }} />
       </div>
       <div className={styles.times}>
-        <span>{mmss(seconds)}</span>
-        <span>{mmss(TRACK_SECONDS)}</span>
+        <span>{localeDigits(mmss(seconds), locale)}</span>
+        <span>{localeDigits(mmss(TRACK_SECONDS), locale)}</span>
       </div>
       <div className={styles.controls}>
-        <button type="button" aria-label="Shuffle" disabled>
+        <button type="button" aria-label={labels.shuffle} disabled>
           <Icon name="shuffle" />
         </button>
-        <button type="button" aria-label="Previous" disabled>
+        <button type="button" aria-label={labels.previous} disabled>
           <Icon name="prev" />
         </button>
-        <button type="button" className={styles.play} onClick={toggle} aria-label={playing ? "Pause" : "Play"}>
+        <button type="button" className={styles.play} onClick={toggle} aria-label={playing ? labels.pause : labels.play}>
           <Icon name={playing ? "pause" : "play"} />
         </button>
-        <button type="button" aria-label="Next" disabled>
+        <button type="button" aria-label={labels.next} disabled>
           <Icon name="next" />
         </button>
-        <button type="button" aria-label="Repeat" disabled>
+        <button type="button" aria-label={labels.repeat} disabled>
           <Icon name="repeat" />
         </button>
       </div>
@@ -153,7 +165,7 @@ export function Player() {
 }
 
 /** Floating play/pause button pinned to the top-right of the invitation column. */
-export function MusicButton() {
+export function MusicButton({ playLabel, pauseLabel }: { playLabel: string; pauseLabel: string }) {
   const { playing, toggle } = useMusic();
   return (
     <button
@@ -161,7 +173,7 @@ export function MusicButton() {
       className={cx(styles.fab, playing && styles.on)}
       onClick={toggle}
       aria-pressed={playing}
-      aria-label={playing ? "Pause music" : "Play music"}
+      aria-label={playing ? pauseLabel : playLabel}
     >
       <span className={styles.eq}>
         <i />
