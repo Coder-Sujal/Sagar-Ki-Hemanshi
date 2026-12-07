@@ -11,12 +11,14 @@ const SECTION_TO_NAV: Record<string, string> = {
   cover: "home",
   home: "home",
   welcome: "home",
+  tahuko: "home",
   date: "home",
   events: "events",
   day: "day",
   vows: "vows",
-  story: "vows",
+  memories: "vows",
   venue: "venue",
+  blessings: "venue",
   share: "venue",
 };
 

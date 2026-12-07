@@ -27,7 +27,7 @@ export default async function SaveTheDate() {
     "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     `&text=${encodeURIComponent(t.saveTheDate.calendarTitle)}` +
     `&dates=${wedding.calendarDates}` +
-    `&location=${encodeURIComponent(t.date.city)}` +
+    `&location=${encodeURIComponent(`${t.places.palace.name}, ${t.places.palace.address}`)}` +
     `&details=${encodeURIComponent(t.saveTheDate.calendarDetails)}`;
 
   return (

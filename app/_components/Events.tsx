@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import dress from "../_assets/dress.webp";
 import { getDictionary } from "../_data/dictionary";
-import { celebrations, palette, wedding } from "../_data/wedding";
+import { celebrations, palette, places } from "../_data/wedding";
 import { cx } from "../_lib/utils";
 import EventCarousel from "./EventCarousel";
 import styles from "./Events.module.css";
@@ -17,11 +17,16 @@ export default async function Events() {
     <section className={cx("sec", styles.events)} id="events" aria-labelledby="events-title">
       <SectionHead id="events-title" eyebrow={t.events.eyebrow} title={t.events.title} sub={t.events.sub} />
       <EventCarousel
-        items={celebrations.map((c) => ({ ...c, ...t.events.items[c.id] }))}
+        items={celebrations.map((c) => ({
+          ...c,
+          ...t.events.items[c.id],
+          venue: t.places[c.place].name,
+          address: t.places[c.place].address,
+          mapsUrl: places[c.place].mapsUrl,
+        }))}
         days={t.events.days}
         chipsAria={t.events.chipsAria}
         viewLocation={t.events.viewLocation}
-        mapsUrl={wedding.mapsUrl}
       />
 
       <div className={styles.dress} data-reveal="">

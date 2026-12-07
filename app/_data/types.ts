@@ -1,5 +1,6 @@
 import type { Locale } from "../_lib/locale";
-import type { CelebrationId, FaqIcon, NavId, PaletteId, TimelineIcon } from "./wedding";
+import type { BlessingError } from "../_lib/blessing";
+import type { CelebrationId, NavId, PaletteId, PlaceId, TimelineIcon } from "./wedding";
 
 /** Every word on the invitation, in one language. app/_data/en.ts and gu.ts each fill it in. */
 export type Dictionary = {
@@ -18,6 +19,8 @@ export type Dictionary = {
     year: string;
     city: string;
   };
+  /** The venues: the Venue section shows the palace, and each event card shows its own place. */
+  places: Record<PlaceId, { name: string; address: string }>;
 
   cover: {
     aria: string;
@@ -80,7 +83,6 @@ export type Dictionary = {
         sub: string;
         day: string;
         time: string;
-        venue: string;
         blurb: string;
         wear: string;
       }
@@ -99,15 +101,48 @@ export type Dictionary = {
     hint: string;
     items: { numeral: string; deva: string; title: string; text: string }[];
   };
-  story: { eyebrow: string; title: string; alt: string; items: { year: string; title: string; text: string }[] };
-  venue: {
+  /** The children's call: a short verse in the voice of the family's little ones. */
+  tahuko: {
     eyebrow: string;
     title: string;
-    alt: string;
+    lines: string[];
+    closing: string;
+    signature: string;
+    /** Under the illustration; tapping the children plays a dhol beat. */
+    hint: string;
+    /** Accessible name of the illustration button. */
+    play: string;
+  };
+  memories: {
+    eyebrow: string;
+    title: string;
+    sub: string;
+    aria: string;
+    previous: string;
+    next: string;
+    /** `{n}` and `{total}` are filled in. */
+    counter: string;
+    /** One per photo in wedding.ts `memories`, in the same order. */
+    items: { caption: string; alt: string }[];
+  };
+  venue: { eyebrow: string; title: string; alt: string; openMaps: string };
+  blessings: {
+    eyebrow: string;
+    title: string;
+    sub: string;
     name: string;
-    address: string;
-    openMaps: string;
-    faq: Record<FaqIcon, { title: string; body: string }>;
+    namePlaceholder: string;
+    message: string;
+    messagePlaceholder: string;
+    submit: string;
+    sending: string;
+    privacy: string;
+    thanks: string;
+    loading: string;
+    empty: string;
+    more: string;
+    wallAria: string;
+    errors: Record<BlessingError, string>;
   };
   share: {
     aria: string;

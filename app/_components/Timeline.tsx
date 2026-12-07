@@ -2,11 +2,19 @@
 
 import { useEffect, useRef } from "react";
 
-import { Icon } from "./Icon";
+import type { TimelineIcon } from "../_data/wedding";
+import { DayIcon } from "./DayIcons";
 import styles from "./Timeline.module.css";
 
-/** Alternating timeline whose centre line draws itself as you scroll. */
-export default function Timeline({ items }: { items: { icon: string; time: string; title: string; note: string }[] }) {
+/**
+ * Alternating timeline whose centre line draws itself as you scroll.
+ * Each row lights up as the line reaches it: its dot fills and its icon turns from grey to colour.
+ */
+export default function Timeline({
+  items,
+}: {
+  items: { icon: TimelineIcon; time: string; title: string; note: string }[];
+}) {
   const list = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
@@ -49,7 +57,7 @@ export default function Timeline({ items }: { items: { icon: string; time: strin
           </div>
           <span className={styles.dot} aria-hidden="true" />
           <div className={styles.icon} aria-hidden="true">
-            <Icon name={item.icon} />
+            <DayIcon name={item.icon} />
           </div>
         </li>
       ))}

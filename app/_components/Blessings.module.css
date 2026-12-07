@@ -1,0 +1,215 @@
+/* An evening wall lit by diyas. */
+.blessings {
+  background:
+    radial-gradient(120% 50% at 50% 0%, rgba(227, 154, 45, 0.16), transparent 70%),
+    var(--olive-deep);
+  color: var(--cream);
+}
+.blessings :global(.eyebrow) {
+  color: rgba(247, 242, 229, 0.7);
+}
+.blessings :global(.head) h2 {
+  color: var(--cream);
+}
+.blessings :global(.head) :global(.sub) {
+  color: var(--gold-light);
+}
+
+/* ---------- the diya ---------- */
+.diya {
+  width: 34px;
+  height: 28px;
+  overflow: visible;
+}
+.flame {
+  fill: #f6b73c;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 4px rgba(255, 190, 80, 0.95)) drop-shadow(0 0 10px rgba(255, 160, 40, 0.6));
+  animation: flicker 2.4s ease-in-out infinite alternate;
+}
+.bowl {
+  fill: #b5612e;
+}
+.rim {
+  fill: none;
+  stroke: var(--gold-light);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+@keyframes flicker {
+  0% { transform: scale(1, 1) rotate(-2deg); opacity: 0.92; }
+  35% { transform: scale(0.94, 1.08) rotate(2deg); opacity: 1; }
+  70% { transform: scale(1.04, 0.95) rotate(-1deg); opacity: 0.88; }
+  100% { transform: scale(0.97, 1.05) rotate(1.5deg); opacity: 1; }
+}
+
+/* ---------- the form ---------- */
+.form {
+  display: grid;
+  gap: 14px;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 26px 20px 18px;
+  border-radius: 24px;
+  background: rgba(247, 242, 229, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(231, 212, 162, 0.22);
+  text-align: left;
+}
+.formDiya {
+  justify-self: center;
+  width: 54px;
+  height: 45px;
+  margin: -4px 0 2px;
+}
+.lit .flame {
+  animation: light 0.9s var(--ease-out), flicker 2.4s ease-in-out 0.9s infinite alternate;
+}
+@keyframes light {
+  from { transform: scale(0.2); opacity: 0; }
+  60% { transform: scale(1.25); opacity: 1; }
+  to { transform: scale(1); }
+}
+.field {
+  display: grid;
+  gap: 6px;
+}
+.field span {
+  font-family: var(--display);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: calc(0.22em * var(--track));
+  text-transform: uppercase;
+  color: rgba(247, 242, 229, 0.75);
+}
+:root:lang(gu) .field span {
+  font-size: 13px;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15.5px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(106, 106, 84, 0.7);
+}
+.trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.submit {
+  justify-self: center;
+  margin-top: 4px;
+  background: var(--gold-light);
+  color: var(--olive-deep);
+}
+.submit:hover {
+  background: var(--marigold);
+  color: var(--olive-deep);
+}
+.privacy {
+  margin: 0;
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+  color: rgba(247, 242, 229, 0.6);
+}
+.note {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+  color: var(--gold-light);
+}
+.note:empty {
+  min-height: 0;
+}
+.noteError {
+  color: #f3b7a8;
+}
+
+/* ---------- the wall ---------- */
+.status {
+  margin: 28px 0 0;
+  font-style: italic;
+  color: rgba(247, 242, 229, 0.7);
+}
+.wall {
+  columns: 2;
+  column-gap: 12px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.blessing {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 14px 12px 15px;
+  break-inside: avoid;
+  border-radius: 16px;
+  background: #fbf5e6;
+  color: var(--ink);
+  box-shadow: 0 -10px 26px -14px rgba(255, 180, 70, 0.55), 0 16px 26px -18px rgba(0, 0, 0, 0.8);
+  rotate: -1deg;
+}
+.blessing:nth-child(even) {
+  rotate: 1.2deg;
+}
+.blessing p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.blessing span {
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: calc(0.18em * var(--track));
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  color: var(--gold);
+}
+:root:lang(gu) .blessing span {
+  font-size: 12px;
+}
+.fresh {
+  animation: arrive 0.8s var(--ease-out);
+}
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(-16px) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+.more {
+  margin-top: 14px;
+  color: var(--gold-light);
+}
+.more:hover {
+  background: var(--gold-light);
+  color: var(--olive-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame,
+  .lit .flame,
+  .fresh {
+    animation: none;
+  }
+}

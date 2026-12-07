@@ -7,9 +7,9 @@ const en: Dictionary = {
   switcher: { to: "gu", label: "ગુજરાતી", aria: "આ આમંત્રણ ગુજરાતીમાં વાંચો" },
   meta: {
     title: "Sagar & Hemanshi · 16 February 2027",
-    description: "You are invited to the wedding celebrations of Sagar and Hemanshi in Udaipur, 14–16 February 2027.",
+    description: "You are invited to the wedding celebrations of Sagar and Hemanshi in Surat, 14–16 February 2027.",
     ogTitle: "Sagar & Hemanshi are getting married",
-    ogDescription: "Three days of mehendi, sangeet, garba and pheras in Udaipur, 14–16 February 2027.",
+    ogDescription: "Three days of sangeet, haldi, garba and pheras in Surat, 14–16 February 2027.",
   },
 
   couple: { groom: "Sagar", bride: "Hemanshi" },
@@ -19,8 +19,11 @@ const en: Dictionary = {
     day: "16",
     month: "February",
     year: "2027",
-    // PLACEHOLDER: city
-    city: "Udaipur, Rajasthan",
+    city: "Surat, Gujarat",
+  },
+  places: {
+    palace: { name: "Bapa Sitaram Wedding Palace", address: "Near Anthem Circle, Ring Road, Surat" },
+    home: { name: "Family home", address: "Plot 97, RJD Residency, Pardi Kanade, Sachin, Surat 394230" },
   },
 
   cover: {
@@ -49,8 +52,11 @@ const en: Dictionary = {
         mother: "Smt. Shardaben Jayantibhai Chodvadiya",
         role: "parents of the groom",
       },
-      // PLACEHOLDER: bride's parents
-      bride: { father: "Shri Bride’s Father", mother: "Smt. Bride’s Mother", role: "parents of the bride" },
+      bride: {
+        father: "Shri Jitubhai Nanubhai Rajpara",
+        mother: "Smt. Ansoyaben Jitubhai Rajpara",
+        role: "parents of the bride",
+      },
     },
     request: "request the pleasure of your company as their children begin a life together",
     countdownCaption: "Counting down to the pheras",
@@ -79,33 +85,23 @@ const en: Dictionary = {
     calendarDetails: "Pheras at 6:30 PM IST",
   },
   events: {
-    eyebrow: "Three days · Seven celebrations",
+    eyebrow: "Three days · Six celebrations",
     title: "Celebrations",
     sub: "swipe through the festivities",
     chipsAria: "Jump to a day",
     viewLocation: "View location",
     days: [
       { label: "Sun 14", first: 0 },
-      { label: "Mon 15", first: 2 },
-      { label: "Tue 16", first: 5 },
+      { label: "Mon 15", first: 1 },
+      { label: "Tue 16", first: 4 },
     ],
-    // PLACEHOLDER: venues, descriptions, and the times of the Baraat and Vivah
+    // PLACEHOLDER: descriptions
     items: {
-      mehendi: {
-        name: "Mehendi",
-        sub: "मेहंदी",
-        day: "Sun · 14 Feb",
-        time: "4:00 PM",
-        venue: "Bagh Garden Lawns",
-        blurb: "Henna, folk songs and chai under the trees. Sagar’s name is hidden in the bride’s mehendi.",
-        wear: "Shades of green",
-      },
       sangeet: {
         name: "Sangeet",
         sub: "संगीत",
         day: "Sun · 14 Feb",
         time: "9:00 PM",
-        venue: "Durbar Hall",
         blurb: "Both families have rehearsed for months. Expect Bollywood, folk songs and one very ambitious uncle.",
         wear: "Jewel tones & sequins",
       },
@@ -113,8 +109,7 @@ const en: Dictionary = {
         name: "Mandap Muhurt",
         sub: "मंडप मुहूर्त",
         day: "Mon · 15 Feb",
-        time: "10:00 AM",
-        venue: "Family home",
+        time: "2:00 PM",
         blurb: "Ganesh puja, painted clay pots and rice: the first pillar of the mandap goes up and the wedding rituals begin.",
         wear: "Traditional · reds & yellows",
       },
@@ -123,7 +118,6 @@ const en: Dictionary = {
         sub: "हल्दी",
         day: "Mon · 15 Feb",
         time: "4:00 PM",
-        venue: "The Courtyard",
         blurb: "Turmeric, laughter and a little mess. Wear something you don’t mind turning yellow.",
         wear: "Yellow & white",
       },
@@ -132,7 +126,6 @@ const en: Dictionary = {
         sub: "गरबा",
         day: "Mon · 15 Feb",
         time: "9:00 PM",
-        venue: "Lakeside Lawns",
         blurb: "Dhol, dandiya and circles of garba until late. Bring your best steps and your favourite chaniya choli.",
         wear: "Chaniya choli & kediyu",
       },
@@ -141,7 +134,6 @@ const en: Dictionary = {
         sub: "बारात",
         day: "Tue · 16 Feb",
         time: "4:00 PM",
-        venue: "From Lake Gate",
         blurb: "Dhol, a decorated ghodi and the groom’s side dancing all the way to the mandap.",
         wear: "Pastels · safas provided",
       },
@@ -150,7 +142,6 @@ const en: Dictionary = {
         sub: "विवाह",
         day: "Tue · 16 Feb",
         time: "6:30 PM",
-        venue: "Lakeside Mandap",
         blurb: "Pheras around the sacred fire, the seven vows and sindoor. Please be seated by 6:15 PM.",
         wear: "Reds, pinks & gold",
       },
@@ -168,13 +159,13 @@ const en: Dictionary = {
     eyebrow: "Tuesday · 16 February",
     title: "The Wedding Day",
     sub: "from baraat to vidaai",
-    // PLACEHOLDER: times
+    // PLACEHOLDER: times other than the Baraat and Pheras
     items: {
-      safa: { time: "3:30 PM", title: "Safa tying", note: "Lake Gate" },
+      safa: { time: "3:30 PM", title: "Safa tying", note: "At the palace" },
       drum: { time: "4:00 PM", title: "Baraat", note: "Dhol & dancing" },
       garland: { time: "5:30 PM", title: "Jaimala", note: "Garlands exchanged" },
       agni: { time: "6:30 PM", title: "Pheras", note: "Shubh muhurat" },
-      thali: { time: "8:30 PM", title: "Dinner", note: "Rajasthani thali" },
+      thali: { time: "8:30 PM", title: "Dinner", note: "Vegetarian thali" },
       doli: { time: "11:00 PM", title: "Vidaai", note: "A happy farewell" },
     },
   },
@@ -196,56 +187,71 @@ const en: Dictionary = {
       { numeral: "७", deva: "सातवाँ फेरा", title: "For friendship", text: "We promise to be lifelong companions and best friends in every step that follows." },
     ],
   },
-  story: {
-    eyebrow: "How it began",
-    title: "Our Story",
-    alt: "Watercolour of a couple dancing garba with dandiya sticks under marigolds and lanterns",
-    // PLACEHOLDER: the couple's real story
+  // PLACEHOLDER: sign with the children's names
+  tahuko: {
+    eyebrow: "From the little ones",
+    title: "Tahuko",
+    lines: [
+      "The dhol is ready,",
+      "the shehnai’s in tune,",
+      "our Sagar and Hemanshi",
+      "are getting married soon!",
+      "We’ve practised our garba",
+      "and saved you a spot,",
+      "so promise you’ll come,",
+      "or we’ll sulk a lot!",
+    ],
+    closing: "Do come, without fail!",
+    signature: "With love, the little ones of the family",
+    hint: "Tap us for a dhol beat!",
+    play: "Play a dhol beat",
+  },
+  memories: {
+    eyebrow: "A few of our favourite moments",
+    title: "Memories",
+    sub: "swipe through the photos",
+    aria: "Photo memories",
+    previous: "Previous photo",
+    next: "Next photo",
+    counter: "{n} of {total}",
+    // PLACEHOLDER: captions for the couple's own photos
     items: [
-      {
-        year: "2021",
-        title: "One missed step",
-        text: "A crowded Navratri garba ground in Ahmedabad. Hemanshi laughed, Sagar said he did it on purpose, and they kept talking long after the music stopped.",
-      },
-      {
-        year: "2025",
-        title: "The question",
-        text: "Sunrise at the ghats, both families hiding nearby. Hemanshi said yes before Sagar finished the sentence.",
-      },
-      {
-        year: "2027",
-        title: "Seven steps",
-        text: "Now we walk around the sacred fire, and we want everyone who brought us here beside us.",
-      },
+      { caption: "The coffee that lasted three hours", alt: "Coffee cups on a long wooden café table" },
+      { caption: "Our first trip together", alt: "A hot-air balloon rising over palm trees at sunrise" },
+      { caption: "Navratri nights under the lights", alt: "A lane strung with warm lights at night" },
+      { caption: "Long talks on our favourite bench", alt: "Two people sitting close on a bench at sunset" },
+      { caption: "The day we said yes", alt: "A wooden pier leading out to a pavilion over a calm sea" },
+      { caption: "And now, forever", alt: "Golden evening light over a meadow and a small cabin" },
     ],
   },
   venue: {
     eyebrow: "Where to find us",
     title: "The Venue",
-    alt: "Watercolour of a white lake palace with domes reflected in calm water",
-    // PLACEHOLDER: venue
-    name: "Haveli Rangmahal",
-    address: "Lakeside Road, near Lake Pichola, Udaipur, Rajasthan 313001",
+    alt: "Watercolour of a wedding lawn at dusk under a vast round canopy of lights, with a floral mandap and rows of red and ivory chairs",
     openMaps: "Open in Maps",
-    faq: {
-      plane: {
-        title: "Getting there",
-        body: "Maharana Pratap Airport (UDR) is about 25 minutes away. We'll run pickups on 13 and 14 February.",
-      },
-      bed: {
-        title: "Where to stay",
-        body: "Rooms are held for family and friends at the haveli. Mention the wedding when you call to book.",
-      },
-      sun: {
-        title: "Weather",
-        body: "February days are warm, around 26°C, and nights cool to about 12°C. Bring a shawl for the evenings.",
-      },
-      "phone-off": {
-        title: "Unplugged pheras",
-        body: "Our photographers have the ceremony covered. Please keep phones away during the pheras.",
-      },
-      child: { title: "Little ones", body: "Children are welcome at every event. There's a play corner at the Sangeet." },
-      leaf: { title: "Food", body: "Every meal is vegetarian. Jain and no onion-garlic plates are available on request." },
+  },
+  blessings: {
+    eyebrow: "Light a diya for the couple",
+    title: "Blessings",
+    sub: "for Sagar & Hemanshi",
+    name: "Your name",
+    namePlaceholder: "e.g. The Patel family",
+    message: "Your blessing",
+    messagePlaceholder: "Wishing you a lifetime of…",
+    submit: "Light a diya",
+    sending: "Lighting…",
+    privacy: "Your name and blessing will appear on this wall for every guest to see.",
+    thanks: "Your diya is lit. Thank you for blessing us!",
+    loading: "Lighting the diyas…",
+    empty: "No diyas yet. Be the first to light one.",
+    more: "Show more blessings",
+    wallAria: "Blessings from guests",
+    errors: {
+      invalid: "Please add your name and a few words of blessing.",
+      link: "Please leave out links.",
+      slow: "You’ve sent a few already. Please wait a little and try again.",
+      unavailable: "The wall can’t take blessings right now. Please try again later.",
+      load: "The blessings couldn’t load right now.",
     },
   },
   share: {

@@ -1,0 +1,105 @@
+.tahuko {
+  background-color: var(--blush);
+  background-image: var(--noise);
+}
+.head {
+  margin-bottom: 14px;
+}
+
+.kids {
+  display: block;
+  width: min(290px, 70vw);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+}
+.kids img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bounce {
+  animation: hop 0.7s var(--ease-out);
+}
+@keyframes hop {
+  0% { transform: none; }
+  18% { transform: translateY(-14px) scaleY(1.03); }
+  36% { transform: translateY(0) scale(1.02, 0.97); }
+  52% { transform: translateY(-7px); }
+  70% { transform: none; }
+  84% { transform: translateY(-2px); }
+  100% { transform: none; }
+}
+
+.hint {
+  margin: 6px 0 22px;
+  font-family: var(--display);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: calc(0.2em * var(--track));
+  text-transform: uppercase;
+  color: var(--rani);
+}
+:root:lang(gu) .hint {
+  font-size: 13px;
+}
+
+/* The children's verse, in a speech bubble pointing up at them. */
+.bubble {
+  position: relative;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 22px 20px;
+  border-radius: 26px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px rgba(140, 47, 85, 0.12), 0 22px 34px -26px rgba(140, 47, 85, 0.55);
+}
+.bubble::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px 0 0 0;
+  background: var(--card);
+  box-shadow: -1px -1px 0 rgba(140, 47, 85, 0.12);
+  transform: translateX(-50%) rotate(45deg);
+}
+.bubble p {
+  margin: 0;
+  font-size: 16.5px;
+  font-style: italic;
+  line-height: 1.7;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.bubble p + p {
+  margin-top: 2px;
+}
+
+.closing {
+  margin: 22px 0 0;
+  font-family: var(--script);
+  font-size: 40px;
+  line-height: 1.1;
+  color: var(--rani);
+}
+:root:lang(gu) .closing {
+  font-size: 34px;
+}
+.signature {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bounce {
+    animation: none;
+  }
+}

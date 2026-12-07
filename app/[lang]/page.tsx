@@ -1,4 +1,5 @@
 import Backdrop from "../_components/Backdrop";
+import Blessings from "../_components/Blessings";
 import Cover from "../_components/Cover";
 import Events from "../_components/Events";
 import Extras from "../_components/Extras";
@@ -6,13 +7,14 @@ import Footer from "../_components/Footer";
 import Hero from "../_components/Hero";
 import { IconSprite } from "../_components/Icon";
 import LangSwitch from "../_components/LangSwitch";
+import Memories from "../_components/Memories";
 import { MusicButton, MusicProvider } from "../_components/Music";
 import Navigation from "../_components/Navigation";
 import Petals from "../_components/Petals";
 import RevealObserver from "../_components/RevealObserver";
 import Saptapadi from "../_components/Saptapadi";
 import SaveTheDate from "../_components/SaveTheDate";
-import Story from "../_components/Story";
+import Tahuko from "../_components/Tahuko";
 import Venue from "../_components/Venue";
 import WeddingDay from "../_components/WeddingDay";
 import Welcome from "../_components/Welcome";
@@ -35,12 +37,14 @@ export default async function Home() {
           <Cover />
           <Hero />
           <Welcome />
+          <Tahuko />
           <SaveTheDate />
           <Events />
           <WeddingDay />
           <Saptapadi />
-          <Story />
+          <Memories />
           <Venue />
+          <Blessings />
           <Extras />
         </main>
         <Footer />

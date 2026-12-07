@@ -16,6 +16,8 @@ type Card = {
   day: string;
   time: string;
   venue: string;
+  address: string;
+  mapsUrl: string;
   blurb: string;
   wear: string;
 };
@@ -26,13 +28,11 @@ export default function EventCarousel({
   days,
   chipsAria,
   viewLocation,
-  mapsUrl,
 }: {
   items: Card[];
   days: { label: string; first: number }[];
   chipsAria: string;
   viewLocation: string;
-  mapsUrl: string;
 }) {
   const rail = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLElement | null)[]>([]);
@@ -117,6 +117,7 @@ export default function EventCarousel({
             <span className={cx("deva", styles.deva)}>{c.sub}</span>
             <span className={styles.time}>{c.time}</span>
             <span className={styles.venue}>{c.venue}</span>
+            <span className={styles.address}>{c.address}</span>
             <p>{c.blurb}</p>
             <span className={styles.wear}>
               {c.swatches.map((s) => (
@@ -124,7 +125,7 @@ export default function EventCarousel({
               ))}
               {c.wear}
             </span>
-            <a className="btn btn-line" href={mapsUrl} target="_blank" rel="noopener">
+            <a className="btn btn-line" href={c.mapsUrl} target="_blank" rel="noopener">
               {viewLocation}
             </a>
           </article>

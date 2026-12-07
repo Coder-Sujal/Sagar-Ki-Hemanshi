@@ -129,6 +129,14 @@
   letter-spacing: calc(0.2em * var(--track));
   text-transform: uppercase;
 }
+.address {
+  max-width: 28ch;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.4;
+  text-wrap: balance;
+  color: var(--ink-soft);
+}
 .card p {
   max-width: 30ch;
   margin: 8px 0 0;

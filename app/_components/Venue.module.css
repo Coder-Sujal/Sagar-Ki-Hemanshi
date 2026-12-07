@@ -4,7 +4,7 @@
 .head {
   margin-bottom: 10px;
 }
-.palace {
+.art {
   width: calc(100% + var(--gl) + var(--gr));
   max-width: none;
   height: auto;
@@ -23,55 +23,5 @@
   margin: 4px auto 18px;
   font-size: 14.5px;
   font-style: italic;
-  color: var(--ink-soft);
-}
-
-.faq {
-  display: grid;
-  gap: 10px;
-  max-width: 380px;
-  margin: 32px auto 0;
-  text-align: left;
-}
-.faq details {
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--card);
-  box-shadow: 0 0 0 1px var(--line);
-}
-.faq summary {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 15px 16px;
-  cursor: pointer;
-  list-style: none;
-  font-family: var(--display);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: calc(0.16em * var(--track));
-  text-transform: uppercase;
-}
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-.faq summary > :global(.ic):first-child {
-  color: var(--olive);
-}
-.faq .chev {
-  margin-left: auto;
-  width: 16px;
-  height: 16px;
-  color: var(--ink-soft);
-  transition: transform 0.3s;
-}
-.faq details[open] .chev {
-  transform: rotate(180deg);
-}
-.faq p {
-  margin: 0;
-  padding: 0 16px 16px 50px;
-  font-size: 14.5px;
-  line-height: 1.6;
   color: var(--ink-soft);
 }
