@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 
-import { MESSAGE_MAX, NAME_MAX, type Blessing, type BlessingError } from "../../_lib/blessing";
+import { MESSAGE_MAX, NAME_MAX, type BlessingError } from "../../_lib/blessing";
 import { addBlessing, canStore, listBlessings, overLimit } from "../../_lib/blessings-store";
 
 /* The blessings wall: GET lists the newest blessings, POST adds one. */
@@ -49,8 +49,7 @@ export async function POST(request: Request) {
     const same = (await listBlessings(50)).find((b) => b.name === name && b.message === message);
     if (same) return Response.json({ blessing: same });
     if (await overLimit(address)) return fail("slow", 429);
-    const blessing: Blessing = { id: crypto.randomUUID(), name, message, at: Date.now() };
-    await addBlessing(blessing);
+    const blessing = await addBlessing({ name, message, address });
     return Response.json({ blessing }, { status: 201 });
   } catch (err) {
     console.error("[blessings] save failed", err);
