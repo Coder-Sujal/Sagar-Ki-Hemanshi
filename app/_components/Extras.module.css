@@ -1,10 +1,6 @@
 .share {
   background: var(--sage);
 }
-.stack {
-  display: grid;
-  gap: 56px;
-}
 .block {
   display: grid;
   justify-items: center;

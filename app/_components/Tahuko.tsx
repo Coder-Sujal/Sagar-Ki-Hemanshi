@@ -26,6 +26,11 @@ export default async function Tahuko() {
       <p className={styles.signature} data-reveal="">
         {k.signature}
       </p>
+      <ul className={styles.names} data-reveal="">
+        {k.names.map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
     </section>
   );
 }

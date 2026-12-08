@@ -1,6 +1,6 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 import { fill, localeDigits, type Locale } from "../_lib/locale";
@@ -8,7 +8,7 @@ import { cx, prefersReducedMotion } from "../_lib/utils";
 import { Icon } from "./Icon";
 import styles from "./Memories.module.css";
 
-type Photo = { image: StaticImageData; caption: string; alt: string };
+type Photo = { src: string; width: number; height: number; alt: string; caption?: string };
 
 /** Resting tilt of each polaroid, in degrees. */
 const TILT = [-3, 4, -5, 2, -2, 5, -4, 3];
@@ -104,7 +104,7 @@ export default function MemoryStack({
 
           return (
             <figure
-              key={p.image.src}
+              key={p.src}
               className={cx(styles.card, isTop && styles.top, isTop && dragging && styles.dragging)}
               style={{ transform, zIndex: n - depth, opacity: depth > VISIBLE || (isTop && thrown) ? 0 : 1 }}
               aria-hidden={!isTop}
@@ -114,13 +114,15 @@ export default function MemoryStack({
               onPointerCancel={isTop ? onPointerCancel : undefined}
             >
               <Image
-                src={p.image}
+                src={p.src}
+                width={p.width}
+                height={p.height}
                 alt={p.alt}
                 sizes="(min-width: 640px) 280px, 72vw"
                 draggable={false}
                 loading={depth <= 1 ? "eager" : "lazy"}
               />
-              <figcaption>{p.caption}</figcaption>
+              {p.caption && <figcaption>{p.caption}</figcaption>}
             </figure>
           );
         })}

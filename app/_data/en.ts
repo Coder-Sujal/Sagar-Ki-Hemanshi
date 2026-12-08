@@ -102,7 +102,7 @@ const en: Dictionary = {
         sub: "संगीत",
         day: "Sun · 14 Feb",
         time: "9:00 PM",
-        blurb: "Both families have rehearsed for months. Expect Bollywood, folk songs and one very ambitious uncle.",
+        blurb: "Both families have been busy preparing. Come and enjoy the songs and dancing!",
         wear: "Jewel tones & sequins",
       },
       mandapMuhurt: {
@@ -135,7 +135,7 @@ const en: Dictionary = {
         day: "Tue · 16 Feb",
         time: "4:00 PM",
         blurb: "Dhol, a decorated ghodi and the groom’s side dancing all the way to the mandap.",
-        wear: "Pastels · safas provided",
+        wear: "Pastels",
       },
       vivah: {
         name: "Vivah",
@@ -161,7 +161,6 @@ const en: Dictionary = {
     sub: "from baraat to vidaai",
     // PLACEHOLDER: times other than the Baraat and Pheras
     items: {
-      safa: { time: "3:30 PM", title: "Safa tying", note: "At the palace" },
       drum: { time: "4:00 PM", title: "Baraat", note: "Dhol & dancing" },
       garland: { time: "5:30 PM", title: "Jaimala", note: "Garlands exchanged" },
       agni: { time: "6:30 PM", title: "Pheras", note: "Shubh muhurat" },
@@ -187,7 +186,6 @@ const en: Dictionary = {
       { numeral: "७", deva: "सातवाँ फेरा", title: "For friendship", text: "We promise to be lifelong companions and best friends in every step that follows." },
     ],
   },
-  // PLACEHOLDER: sign with the children's names
   tahuko: {
     eyebrow: "From the little ones",
     title: "Tahuko",
@@ -203,6 +201,7 @@ const en: Dictionary = {
     ],
     closing: "Do come, without fail!",
     signature: "With love, the little ones of the family",
+    names: ["Rudra", "Purv", "Ari", "Prithiv", "Riva", "Ira", "Hiya"],
     hint: "Tap us for a dhol beat!",
     play: "Play a dhol beat",
   },
@@ -214,15 +213,7 @@ const en: Dictionary = {
     previous: "Previous photo",
     next: "Next photo",
     counter: "{n} of {total}",
-    // PLACEHOLDER: captions for the couple's own photos
-    items: [
-      { caption: "The coffee that lasted three hours", alt: "Coffee cups on a long wooden café table" },
-      { caption: "Our first trip together", alt: "A hot-air balloon rising over palm trees at sunrise" },
-      { caption: "Navratri nights under the lights", alt: "A lane strung with warm lights at night" },
-      { caption: "Long talks on our favourite bench", alt: "Two people sitting close on a bench at sunset" },
-      { caption: "The day we said yes", alt: "A wooden pier leading out to a pavilion over a calm sea" },
-      { caption: "And now, forever", alt: "Golden evening light over a meadow and a small cabin" },
-    ],
+    alt: "Sagar and Hemanshi together",
   },
   venue: {
     eyebrow: "Where to find us",
@@ -255,13 +246,11 @@ const en: Dictionary = {
     },
   },
   share: {
-    aria: "Share and shagun",
+    aria: "Share the love",
     title: "Share the love",
     text: "Tag your photos and stories so we can see the days through your eyes.",
     copied: "Copied",
     selected: "Selected. Copy it from your keyboard menu.",
-    giftTitle: "Shagun",
-    giftText: "Your presence is the greatest gift. If you wish to bless us, a shagun box will be kept at the wedding.",
   },
   footer: { thanks: "धन्यवाद", line: "We can’t wait to celebrate with you" },
   backdrop: { eyebrow: "The wedding of" },

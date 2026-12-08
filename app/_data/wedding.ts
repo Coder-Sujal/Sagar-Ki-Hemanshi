@@ -5,12 +5,6 @@ import garbo from "../_assets/garbo.webp";
 import haldi from "../_assets/haldi.webp";
 import mandapMuhurt from "../_assets/mandap-muhurt.webp";
 import mandap from "../_assets/mandap.webp";
-import memory1 from "../_assets/memories/1.webp";
-import memory2 from "../_assets/memories/2.webp";
-import memory3 from "../_assets/memories/3.webp";
-import memory4 from "../_assets/memories/4.webp";
-import memory5 from "../_assets/memories/5.webp";
-import memory6 from "../_assets/memories/6.webp";
 import sangeet from "../_assets/sangeet.webp";
 
 /*
@@ -77,16 +71,10 @@ export const palette: { id: PaletteId; color: string }[] = [
   { id: "rani", color: "#9C4467" },
 ];
 
-export type TimelineIcon = "safa" | "drum" | "garland" | "agni" | "thali" | "doli";
+export type TimelineIcon = "drum" | "garland" | "agni" | "thali" | "doli";
 
 /** The wedding-day timeline, in order. */
-export const weddingDay: TimelineIcon[] = ["safa", "drum", "garland", "agni", "thali", "doli"];
-
-/**
- * Photo memories, in order. Their captions and alt text are in the dictionaries, in the same order.
- * PLACEHOLDER: stock photos from picsum.photos (Unsplash License) until the couple sends their own.
- */
-export const memories: StaticImageData[] = [memory1, memory2, memory3, memory4, memory5, memory6];
+export const weddingDay: TimelineIcon[] = ["drum", "garland", "agni", "thali", "doli"];
 
 export type NavId = "home" | "events" | "day" | "vows" | "venue";
 

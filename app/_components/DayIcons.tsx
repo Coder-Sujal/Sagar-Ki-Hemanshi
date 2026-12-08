@@ -9,7 +9,6 @@ import styles from "./Timeline.module.css";
 
 /** The soft glow that appears behind each icon once it is lit. */
 const HALO: Record<TimelineIcon, string> = {
-  safa: "rgba(232, 169, 62, 0.42)",
   drum: "rgba(199, 125, 58, 0.36)",
   garland: "rgba(217, 122, 142, 0.38)",
   agni: "rgba(242, 166, 58, 0.5)",
@@ -18,25 +17,6 @@ const HALO: Record<TimelineIcon, string> = {
 };
 
 const ART: Record<TimelineIcon, React.ReactNode> = {
-  safa: (
-    <>
-      <path fill="#E8A93E" stroke="none" d="M8 28c0-10 7-16 16-16s16 6 16 16c-5 3-10 4-16 4S13 31 8 28Z" />
-      <path fill="#C2412D" stroke="none" d="M8 28c5 3 10 4 16 4s11-1 16-4l1 5c-5.5 3-11 4.2-17 4.2S12.5 36 7 33Z" />
-      <g fill="#FFF4D6" stroke="none">
-        <circle cx="12" cy="32.6" r="0.8" />
-        <circle cx="18" cy="34.3" r="0.8" />
-        <circle cx="24" cy="34.9" r="0.8" />
-        <circle cx="30" cy="34.3" r="0.8" />
-        <circle cx="36" cy="32.6" r="0.8" />
-      </g>
-      <path d="M8 28c0-10 7-16 16-16s16 6 16 16 M8 28c5 3 10 4 16 4s11-1 16-4 M8 28l-1 5c5.5 3 11 4.2 17 4.2S35.5 36 41 33l-1-5 M17 17c5 3 9 8 11 15 M33 15c-4 2.5-6 6-7 10" />
-      <path className={styles.tail} stroke="#C2412D" strokeWidth="2" d="M38.5 22c3 1 5 3 5.5 6.5" />
-      <g className={styles.plume}>
-        <path fill="#8C2F55" stroke="none" d="M24 12.5c-2.4-3-2-6.8 1.9-9.7.7 3.5-.2 6.8-1.9 9.7Z" />
-        <circle cx="24" cy="13" r="1.9" fill="#F2C14E" />
-      </g>
-    </>
-  ),
   drum: (
     <>
       <g className={styles.dhol}>

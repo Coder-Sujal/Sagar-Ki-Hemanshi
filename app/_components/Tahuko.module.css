@@ -98,6 +98,29 @@
   color: var(--ink-soft);
 }
 
+/* The children's names under the signature, in the family's order, dot-separated. */
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 340px;
+  margin: 10px auto 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--display);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.names li + li::before {
+  content: "·" / "";
+  margin: 0 0.45em;
+  color: var(--rani);
+}
+:root:lang(gu) .names {
+  font-size: 18px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bounce {
     animation: none;

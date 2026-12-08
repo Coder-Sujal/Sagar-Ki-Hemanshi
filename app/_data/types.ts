@@ -108,6 +108,8 @@ export type Dictionary = {
     lines: string[];
     closing: string;
     signature: string;
+    /** The children who sign the verse, in the order the family wants them listed. */
+    names: string[];
     /** Under the illustration; tapping the children plays a dhol beat. */
     hint: string;
     /** Accessible name of the illustration button. */
@@ -122,8 +124,8 @@ export type Dictionary = {
     next: string;
     /** `{n}` and `{total}` are filled in. */
     counter: string;
-    /** One per photo in wedding.ts `memories`, in the same order. */
-    items: { caption: string; alt: string }[];
+    /** Alt text for a photo whose manifest entry has none (app/_lib/memories.ts). */
+    alt: string;
   };
   venue: { eyebrow: string; title: string; alt: string; openMaps: string };
   blessings: {
@@ -150,8 +152,6 @@ export type Dictionary = {
     text: string;
     copied: string;
     selected: string;
-    giftTitle: string;
-    giftText: string;
   };
   footer: { thanks: string; line: string };
   backdrop: { eyebrow: string };

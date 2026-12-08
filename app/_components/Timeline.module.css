@@ -143,8 +143,6 @@
 }
 
 /* The moving parts turn around their own box. Each starts once the pop has settled. */
-.plume,
-.tail,
 .dhol,
 .sound,
 .garland,
@@ -153,20 +151,6 @@
 .bowl,
 .doli {
   transform-box: fill-box;
-}
-
-/* Safa: the plume flutters and the tail sways. */
-.row[data-lit] .plume {
-  transform-origin: 50% 100%;
-  animation: flutter 2.6s ease-in-out 0.8s infinite alternate;
-}
-.row[data-lit] .tail {
-  transform-origin: 0 0;
-  animation: flutter 2.1s ease-in-out 0.8s infinite alternate-reverse;
-}
-@keyframes flutter {
-  from { transform: rotate(-10deg); }
-  to { transform: rotate(10deg); }
 }
 
 /* Dhol: two beats, then a rest, with the sound marks flashing on each beat. */
