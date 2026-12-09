@@ -19,7 +19,7 @@ import Venue from "../_components/Venue";
 import WeddingDay from "../_components/WeddingDay";
 import Welcome from "../_components/Welcome";
 import { getDictionary } from "../_data/dictionary";
-import { nav } from "../_data/wedding";
+import { nav, song } from "../_data/wedding";
 import { localePath } from "../_lib/locale";
 import styles from "./page.module.css";
 
@@ -27,7 +27,7 @@ export default async function Home() {
   const t = await getDictionary();
 
   return (
-    <MusicProvider>
+    <MusicProvider song={song}>
       <IconSprite />
       <Backdrop />
       <Petals />

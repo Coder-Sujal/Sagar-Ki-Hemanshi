@@ -22,6 +22,17 @@ export const wedding = {
   calendarDates: "20270216T103000Z/20270216T173000Z",
 };
 
+/**
+ * The music player's song, in S3 behind CloudFront (music/ in the memories bucket).
+ * To change it, upload the new file under a new name: CloudFront and browsers keep this one for a year.
+ * Its title and artist are in the dictionaries.
+ */
+export const song = {
+  src: "https://d3mlgkjelsj9wb.cloudfront.net/music/aaj-sajeya.mp3",
+  /** Its length, shown before the file loads: the player only fetches it on the first play. */
+  seconds: 229,
+};
+
 export type PlaceId = "palace" | "home";
 
 /** Where the celebrations happen. Names and addresses are in the dictionaries. */
@@ -83,6 +94,6 @@ export const nav: { id: NavId; icon: string }[] = [
   { id: "home", icon: "home" },
   { id: "events", icon: "sparkle" },
   { id: "day", icon: "clock" },
-  { id: "vows", icon: "flame" },
+  { id: "vows", icon: "diya" },
   { id: "venue", icon: "pin" },
 ];

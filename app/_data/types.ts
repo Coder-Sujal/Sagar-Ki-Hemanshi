@@ -48,8 +48,10 @@ export type Dictionary = {
   music: {
     eyebrow: string;
     track: string;
+    artist: string;
+    seek: string;
     shuffle: string;
-    previous: string;
+    restart: string;
     play: string;
     pause: string;
     next: string;
@@ -105,6 +107,7 @@ export type Dictionary = {
   tahuko: {
     eyebrow: string;
     title: string;
+    /** The verse, one string per line. Words between *asterisks* are highlighted. */
     lines: string[];
     closing: string;
     signature: string;
@@ -142,7 +145,6 @@ export type Dictionary = {
     thanks: string;
     loading: string;
     empty: string;
-    more: string;
     wallAria: string;
     errors: Record<BlessingError, string>;
   };

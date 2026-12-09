@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { cx, prefersReducedMotion } from "../_lib/utils";
 import styles from "./Events.module.css";
+import { Icon } from "./Icon";
 
 type Card = {
   id: string;
@@ -109,15 +110,29 @@ export default function EventCarousel({
               if (i !== active && !(e.target as HTMLElement).closest("a")) goTo(i);
             }}
           >
-            <div className={styles.art}>
-              <Image src={c.image} alt="" sizes="200px" loading={i < 2 ? "eager" : "lazy"} />
+            <div className={styles.top}>
+              <div className={styles.art}>
+                <Image src={c.image} alt="" sizes="88px" loading={i < 2 ? "eager" : "lazy"} />
+              </div>
+              <div className={styles.title}>
+                <span className={styles.day}>{c.day}</span>
+                <h3>{c.name}</h3>
+                <span className={cx("deva", styles.deva)}>{c.sub}</span>
+              </div>
             </div>
-            <span className={styles.day}>{c.day}</span>
-            <h3>{c.name}</h3>
-            <span className={cx("deva", styles.deva)}>{c.sub}</span>
-            <span className={styles.time}>{c.time}</span>
-            <span className={styles.venue}>{c.venue}</span>
-            <span className={styles.address}>{c.address}</span>
+            <div className={styles.facts}>
+              <span className={cx(styles.fact, styles.time)}>
+                <Icon name="clock" />
+                {c.time}
+              </span>
+              <span className={cx(styles.fact, styles.place)}>
+                <Icon name="pin" />
+                <span>
+                  <span className={styles.venue}>{c.venue}</span>
+                  <span className={styles.address}>{c.address}</span>
+                </span>
+              </span>
+            </div>
             <p>{c.blurb}</p>
             <span className={styles.wear}>
               {c.swatches.map((s) => (
@@ -125,7 +140,8 @@ export default function EventCarousel({
               ))}
               {c.wear}
             </span>
-            <a className="btn btn-line" href={c.mapsUrl} target="_blank" rel="noopener">
+            <a className={cx("btn btn-line", styles.map)} href={c.mapsUrl} target="_blank" rel="noopener">
+              <Icon name="pin" />
               {viewLocation}
             </a>
           </article>

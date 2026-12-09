@@ -7,8 +7,12 @@ import { MESSAGE_MAX, NAME_MAX, type Blessing, type BlessingError } from "../_li
 import { burstFrom, cx } from "../_lib/utils";
 import styles from "./Blessings.module.css";
 
-/** Notes shown at first, and added by each "show more". */
-const PAGE = 8;
+/** A marquee row repeats its notes until one pass holds at least this many, so the loop never shows a gap. */
+const MIN_PASS = 4;
+/** Seconds per note in a pass, so rows of any length drift at the same gentle pace. */
+const SECONDS_PER_NOTE = 8;
+/** From this many notes the wall runs as two rows drifting in opposite directions. */
+const TWO_ROWS = 6;
 
 function Diya({ className }: { className?: string }) {
   return (
@@ -20,10 +24,51 @@ function Diya({ className }: { className?: string }) {
   );
 }
 
+/** Longer blessings get wider cards, so every card stays a similar height. */
+function widthFor(message: string) {
+  if (message.length > 160) return styles.wide;
+  if (message.length > 70) return styles.mid;
+  return undefined;
+}
+
+/**
+ * One drifting row. The track holds the pass twice and slides left by half its width, then starts
+ * over, so the seam never shows. Decorative only: the full list is read out from the hidden list.
+ */
+function MarqueeRow({ notes, reverse, fresh }: { notes: Blessing[]; reverse?: boolean; fresh: string | null }) {
+  const pass = Array.from({ length: Math.ceil(MIN_PASS / notes.length) }, () => notes).flat();
+  // A tap holds the row still for reading, and the next tap sets it moving again.
+  const [held, setHeld] = useState(false);
+  return (
+    <div className={cx(styles.row, held && styles.held)} onClick={() => setHeld((h) => !h)}>
+      <div
+        className={cx(styles.track, reverse && styles.reverse)}
+        style={{ "--pass": `${pass.length * SECONDS_PER_NOTE}s` } as React.CSSProperties}
+      >
+        {[...pass, ...pass].map((b, i) => (
+          <div
+            key={`${b.id}-${i}`}
+            className={cx(
+              styles.blessing,
+              widthFor(b.message),
+              (i % pass.length) % 2 === 1 && styles.tilt,
+              i >= notes.length && styles.copy,
+              i === 0 && b.id === fresh && styles.fresh,
+            )}
+          >
+            <Diya />
+            <p>{b.message}</p>
+            <span>{b.name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function BlessingsWall({ labels }: { labels: Dictionary["blessings"] }) {
   const [items, setItems] = useState<Blessing[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
-  const [shown, setShown] = useState(PAGE);
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
@@ -127,20 +172,26 @@ export default function BlessingsWall({ labels }: { labels: Dictionary["blessing
         <p className={styles.status}>{loadFailed ? labels.errors.load : labels.empty}</p>
       )}
       {items !== null && items.length > 0 && (
-        <ul className={styles.wall} aria-label={labels.wallAria}>
-          {items.slice(0, shown).map((b) => (
-            <li key={b.id} className={cx(styles.blessing, b.id === fresh && styles.fresh)}>
-              <Diya />
-              <p>{b.message}</p>
-              <span>{b.name}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-      {items !== null && items.length > shown && (
-        <button type="button" className={cx("btn btn-line", styles.more)} onClick={() => setShown((s) => s + PAGE)}>
-          {labels.more}
-        </button>
+        <>
+          <ul className="sr-only" aria-label={labels.wallAria}>
+            {items.map((b) => (
+              <li key={b.id}>
+                {b.message} ({b.name})
+              </li>
+            ))}
+          </ul>
+          {/* Keyed on the newest blessing, so the marquee starts over with a guest's own diya in view. */}
+          <div key={fresh ?? "wall"} className={styles.marquee} aria-hidden="true">
+            {items.length < TWO_ROWS ? (
+              <MarqueeRow notes={items} fresh={fresh} />
+            ) : (
+              <>
+                <MarqueeRow notes={items.filter((_, i) => i % 2 === 0)} fresh={fresh} />
+                <MarqueeRow notes={items.filter((_, i) => i % 2 === 1)} fresh={fresh} reverse />
+              </>
+            )}
+          </div>
+        </>
       )}
     </>
   );

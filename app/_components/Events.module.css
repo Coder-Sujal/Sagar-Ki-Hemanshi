@@ -45,17 +45,21 @@
 .rail::-webkit-scrollbar {
   display: none;
 }
+/*
+ * A compact card that fits a phone screen whole: picture and name side by side, then the facts.
+ * Every card takes the height of the tallest, with its map button pinned to the bottom.
+ */
 .card {
-  flex: 0 0 84%;
+  flex: 0 0 88%;
   scroll-snap-align: center;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 16px 20px 24px;
+  gap: 12px;
+  padding: 14px 16px 18px;
   border-radius: 24px;
   background: var(--card);
   box-shadow: 0 0 0 1px var(--line), 0 24px 34px -28px rgba(60, 50, 20, 0.6);
+  text-align: left;
   opacity: 0.55;
   transform: scale(0.94);
   transition: transform 0.5s var(--ease-out), opacity 0.5s;
@@ -64,18 +68,24 @@
   opacity: 1;
   transform: none;
 }
-.art {
-  width: 100%;
-  height: 168px;
+.top {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 12px;
+}
+.art {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  display: grid;
+  place-items: center;
   background: radial-gradient(60% 60% at 50% 55%, var(--tone), transparent 72%);
 }
 .art img {
   width: auto;
+  height: auto;
   max-width: 100%;
-  max-height: 156px;
+  max-height: 84px;
   object-fit: contain;
 }
 .cardOn .art img {
@@ -83,13 +93,17 @@
 }
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-6px) rotate(-1deg); }
+  50% { transform: translateY(-4px) rotate(-1deg); }
+}
+.title {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
 }
 .day {
-  margin-top: 4px;
   font-family: var(--display);
-  font-size: 10.5px;
-  letter-spacing: calc(0.26em * var(--track));
+  font-size: 10px;
+  letter-spacing: calc(0.24em * var(--track));
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -97,58 +111,70 @@
   margin: 0;
   font-family: var(--script);
   font-weight: 400;
-  font-size: 46px;
-  line-height: 1.05;
+  font-size: 36px;
+  line-height: 1;
   color: var(--olive-deep);
 }
 .deva {
-  margin-top: -4px;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--rani);
 }
-.time {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 6px;
-  font-family: var(--display);
-  font-size: 17px;
-  letter-spacing: calc(0.08em * var(--track));
+
+/* Time and place in one tinted panel. */
+.facts {
+  display: grid;
+  border-radius: 16px;
+  background: var(--paper);
 }
-.time::before,
-.time::after {
-  content: "";
-  width: 26px;
-  height: 1px;
-  background: var(--gold);
+.fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px;
+}
+.fact + .fact {
+  border-top: 1px dashed var(--line);
+}
+.fact > :global(.ic) {
+  width: 18px;
+  height: 18px;
+  color: var(--gold);
+}
+.time {
+  align-items: center;
+  font-family: var(--display);
+  font-size: 16px;
+  letter-spacing: calc(0.06em * var(--track));
+}
+.place > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
 }
 .venue {
   font-family: var(--display);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
-  letter-spacing: calc(0.2em * var(--track));
+  letter-spacing: calc(0.12em * var(--track));
   text-transform: uppercase;
 }
 .address {
-  max-width: 28ch;
   font-size: 13px;
   font-style: italic;
   line-height: 1.4;
-  text-wrap: balance;
   color: var(--ink-soft);
 }
 .card p {
-  max-width: 30ch;
-  margin: 8px 0 0;
+  margin: 0;
   font-size: 14.5px;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--ink-soft);
 }
 .wear {
+  align-self: flex-start;
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 12px 0 14px;
   padding: 6px 14px 6px 8px;
   border-radius: 999px;
   background: var(--paper);
@@ -156,6 +182,7 @@
   font-style: italic;
 }
 .wear i {
+  flex: none;
   width: 16px;
   height: 16px;
   border-radius: 50%;
@@ -164,10 +191,9 @@
 .wear i + i {
   margin-left: -12px;
 }
-.card :global(.btn) {
+.map {
   margin-top: auto;
-  min-height: 40px;
-  padding: 0 20px;
+  min-height: 42px;
   font-size: 10.5px;
 }
 

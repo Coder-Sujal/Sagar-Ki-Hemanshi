@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState } from "react";
 
 import { localeDigits, type Locale } from "../_lib/locale";
 import { cx } from "../_lib/utils";
@@ -8,98 +8,125 @@ import { Icon } from "./Icon";
 import styles from "./Music.module.css";
 
 /*
- * A soft tanpura drone synthesised with Web Audio, so the site ships no audio file.
- * Swap this for the couple's real song later by replacing the engine with an <audio> element.
+ * The couple's song (app/_data/wedding.ts), streamed from CloudFront by one <audio> element.
+ * Nothing downloads until a guest first presses play; then it loops until they pause it.
  */
 
-const SA = 130.81; // C3
-const NOTES = [SA * 0.75, SA, SA, SA / 2]; // Pa, Sa, Sa, low Sa: the classic tanpura cycle
-const TRACK_SECONDS = 210;
+type Song = { src: string; seconds: number };
 
-type Engine = { ac: AudioContext; master: GainNode; seq?: number; step: number };
-
-type MusicState = { playing: boolean; toggle: () => void; elapsed: () => number };
+type MusicState = {
+  playing: boolean;
+  toggle: () => void;
+  /** Back to the beginning, and play. */
+  restart: () => void;
+  /** Jump to a point in the song, in seconds. */
+  seek: (t: number) => void;
+  /** How far into the song we are, and how long it is, in seconds. */
+  at: number;
+  length: number;
+};
 
 const MusicContext = createContext<MusicState | null>(null);
 
-function pluck(engine: Engine, freq: number, at: number) {
-  const { ac, master } = engine;
-  const saw = ac.createOscillator();
-  const shimmer = ac.createOscillator();
-  const filter = ac.createBiquadFilter();
-  const gain = ac.createGain();
-  saw.type = "sawtooth";
-  saw.frequency.value = freq;
-  shimmer.type = "triangle";
-  shimmer.frequency.value = freq * 2.003;
-  filter.type = "lowpass";
-  filter.Q.value = 6;
-  filter.frequency.setValueAtTime(2600, at);
-  filter.frequency.exponentialRampToValueAtTime(420, at + 3);
-  gain.gain.setValueAtTime(0.0001, at);
-  gain.gain.exponentialRampToValueAtTime(0.09, at + 0.03);
-  gain.gain.exponentialRampToValueAtTime(0.0001, at + 3.6);
-  saw.connect(filter);
-  shimmer.connect(filter);
-  filter.connect(gain);
-  gain.connect(master);
-  saw.start(at);
-  shimmer.start(at);
-  saw.stop(at + 3.7);
-  shimmer.stop(at + 3.7);
-}
+const FADE_IN_MS = 800;
+const FADE_OUT_MS = 300;
 
-export function MusicProvider({ children }: { children: React.ReactNode }) {
-  const engine = useRef<Engine | null>(null);
-  const startedAt = useRef(0);
-  const pausedAfter = useRef(0);
+export function MusicProvider({ song, children }: { song: Song; children: React.ReactNode }) {
+  const audio = useRef<HTMLAudioElement>(null);
+  const fade = useRef(0);
+  /** A jump asked for before the file has loaded, made once it has. */
+  const pendingSeek = useRef<number | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [at, setAt] = useState(0);
+  const [length, setLength] = useState(song.seconds);
 
-  useEffect(
-    () => () => {
-      if (!engine.current) return;
-      window.clearInterval(engine.current.seq);
-      void engine.current.ac.close();
-    },
-    [],
-  );
-
-  const toggle = useCallback(async () => {
-    if (!engine.current) {
-      const Ctor =
-        window.AudioContext ??
-        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!Ctor) return;
-      const ac = new Ctor();
-      const master = ac.createGain();
-      master.gain.value = 0;
-      master.connect(ac.destination);
-      engine.current = { ac, master, step: 0 };
-    }
-    const e = engine.current;
-    if (playing) {
-      e.master.gain.setTargetAtTime(0, e.ac.currentTime, 0.4);
-      window.clearInterval(e.seq);
-      pausedAfter.current = performance.now() - startedAt.current;
+  // Cache Components keeps a page alive but hidden after the guest leaves it (for the other
+  // language, say), and hidden audio keeps playing. Stop the song when its page is hidden.
+  useLayoutEffect(() => {
+    const a = audio.current;
+    return () => {
+      window.clearInterval(fade.current);
+      if (!a) return;
+      a.pause();
+      a.volume = 1;
       setPlaying(false);
-      return;
-    }
-    await e.ac.resume();
-    e.master.gain.setTargetAtTime(0.6, e.ac.currentTime, 0.8);
-    e.seq = window.setInterval(() => {
-      pluck(e, NOTES[e.step % NOTES.length], e.ac.currentTime + 0.05);
-      e.step++;
-    }, 950);
-    startedAt.current = performance.now() - pausedAfter.current;
+    };
+  }, []);
+
+  /**
+   * Ramps the volume. A timer rather than animation frames, so a fade still finishes if the guest
+   * locks their phone mid-way. iPhones ignore page volume, so there the song just starts and stops.
+   */
+  const fadeTo = useCallback((a: HTMLAudioElement, to: number, ms: number, then?: () => void) => {
+    window.clearInterval(fade.current);
+    const from = a.volume;
+    const start = performance.now();
+    fade.current = window.setInterval(() => {
+      const k = Math.min(1, (performance.now() - start) / ms);
+      a.volume = Math.min(1, Math.max(0, from + (to - from) * k));
+      if (k < 1) return;
+      window.clearInterval(fade.current);
+      then?.();
+    }, 25);
+  }, []);
+
+  const play = useCallback(() => {
+    const a = audio.current;
+    if (!a) return;
     setPlaying(true);
-  }, [playing]);
+    if (a.paused) a.volume = 0;
+    a.play().catch(() => setPlaying(false));
+    fadeTo(a, 1, FADE_IN_MS);
+  }, [fadeTo]);
 
-  const elapsed = useCallback(
-    () => ((playing ? performance.now() - startedAt.current : pausedAfter.current) / 1000) % TRACK_SECONDS,
-    [playing],
+  const pause = useCallback(() => {
+    const a = audio.current;
+    if (!a) return;
+    setPlaying(false);
+    fadeTo(a, 0, FADE_OUT_MS, () => {
+      a.pause();
+      a.volume = 1; // so playing it again from the phone's lock screen isn't silent
+    });
+  }, [fadeTo]);
+
+  const seek = useCallback((t: number) => {
+    const a = audio.current;
+    if (!a) return;
+    if (a.readyState === a.HAVE_NOTHING) pendingSeek.current = t;
+    else a.currentTime = t;
+    setAt(t);
+  }, []);
+
+  const restart = useCallback(() => {
+    seek(0);
+    if (!playing) play();
+  }, [seek, playing, play]);
+
+  return (
+    <MusicContext value={{ playing, toggle: playing ? pause : play, restart, seek, at, length }}>
+      <audio
+        ref={audio}
+        src={song.src}
+        preload="none"
+        loop
+        // Follow the element too, for play and pause from the phone's lock screen.
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => setPlaying(false)}
+        onLoadedMetadata={(e) => {
+          if (pendingSeek.current === null) return;
+          e.currentTarget.currentTime = pendingSeek.current;
+          pendingSeek.current = null;
+        }}
+        onTimeUpdate={(e) => setAt(Math.floor(e.currentTarget.currentTime * 2) / 2)}
+        onDurationChange={(e) => {
+          const d = e.currentTarget.duration;
+          if (Number.isFinite(d)) setLength(d);
+        }}
+      />
+      {children}
+    </MusicContext>
   );
-
-  return <MusicContext value={{ playing, toggle, elapsed }}>{children}</MusicContext>;
 }
 
 function useMusic() {
@@ -110,11 +137,79 @@ function useMusic() {
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
+/** Keys that move along the timeline, and by how many seconds. Home goes back to the start. */
+const SEEK_KEYS: Record<string, number> = {
+  ArrowLeft: -5,
+  ArrowDown: -5,
+  ArrowRight: 5,
+  ArrowUp: 5,
+  PageDown: -30,
+  PageUp: 30,
+};
+
+/** The progress bar, which is also a slider: tap or drag it to jump, or use the arrow keys. */
+function Timeline({ label, locale }: { label: string; locale: Locale }) {
+  const { at, length, seek } = useMusic();
+  // While a finger is down, follow it but only jump when it lifts, so the song doesn't stutter.
+  const [drag, setDrag] = useState<number | null>(null);
+  const shown = drag ?? at;
+
+  const timeAt = (e: React.PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * length;
+  };
+
+  return (
+    <>
+      <div
+        className={cx(styles.seek, drag !== null && styles.dragging)}
+        role="slider"
+        tabIndex={0}
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={Math.floor(length)}
+        aria-valuenow={Math.floor(shown)}
+        aria-valuetext={localeDigits(mmss(shown), locale)}
+        onPointerDown={(e) => {
+          if (e.button !== 0) return;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          setDrag(timeAt(e));
+        }}
+        onPointerMove={(e) => {
+          if (drag !== null) setDrag(timeAt(e));
+        }}
+        onPointerUp={(e) => {
+          if (drag === null) return;
+          seek(timeAt(e));
+          setDrag(null);
+        }}
+        // A vertical swipe that starts on the bar scrolls the page instead.
+        onPointerCancel={() => setDrag(null)}
+        onKeyDown={(e) => {
+          if (e.key !== "Home" && !(e.key in SEEK_KEYS)) return;
+          e.preventDefault();
+          seek(e.key === "Home" ? 0 : Math.min(length, Math.max(0, at + SEEK_KEYS[e.key])));
+        }}
+      >
+        <div className={styles.bar}>
+          <i style={{ width: `${Math.min(1, shown / length) * 100}%` }} />
+        </div>
+      </div>
+      <div className={styles.times}>
+        <span>{localeDigits(mmss(shown), locale)}</span>
+        <span>{localeDigits(mmss(length), locale)}</span>
+      </div>
+    </>
+  );
+}
+
 type PlayerLabels = {
   eyebrow: string;
   track: string;
+  artist: string;
+  seek: string;
   shuffle: string;
-  previous: string;
+  restart: string;
   play: string;
   pause: string;
   next: string;
@@ -123,31 +218,19 @@ type PlayerLabels = {
 
 /** The "press play on our song" card from the welcome section. */
 export function Player({ labels, locale }: { labels: PlayerLabels; locale: Locale }) {
-  const { playing, toggle, elapsed } = useMusic();
-  const [seconds, setSeconds] = useState(0);
-
-  useEffect(() => {
-    if (!playing) return;
-    const id = window.setInterval(() => setSeconds(elapsed()), 500);
-    return () => window.clearInterval(id);
-  }, [playing, elapsed]);
+  const { playing, toggle, restart } = useMusic();
 
   return (
     <div className={styles.player} data-reveal="">
       <span className="eyebrow">{labels.eyebrow}</span>
       <p className={styles.track}>{labels.track}</p>
-      <div className={styles.bar}>
-        <i style={{ width: `${(seconds / TRACK_SECONDS) * 100}%` }} />
-      </div>
-      <div className={styles.times}>
-        <span>{localeDigits(mmss(seconds), locale)}</span>
-        <span>{localeDigits(mmss(TRACK_SECONDS), locale)}</span>
-      </div>
+      <p className={styles.artist}>{labels.artist}</p>
+      <Timeline label={labels.seek} locale={locale} />
       <div className={styles.controls}>
         <button type="button" aria-label={labels.shuffle} disabled>
           <Icon name="shuffle" />
         </button>
-        <button type="button" aria-label={labels.previous} disabled>
+        <button type="button" aria-label={labels.restart} title={labels.restart} onClick={restart}>
           <Icon name="prev" />
         </button>
         <button type="button" className={styles.play} onClick={toggle} aria-label={playing ? labels.pause : labels.play}>

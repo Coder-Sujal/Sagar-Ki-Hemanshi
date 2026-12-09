@@ -5,6 +5,9 @@ import styles from "./Tahuko.module.css";
 import TahukoKids from "./TahukoKids";
 import Torn from "./Torn";
 
+/** Words between *asterisks* in a line of the verse are picked out in the accent colour. */
+const highlight = (line: string) => line.split("*").map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part));
+
 /** ટહુકો: the family's little ones call the guests, as on a Gujarati kankotri. */
 export default async function Tahuko() {
   const t = await getDictionary();
@@ -17,7 +20,7 @@ export default async function Tahuko() {
       <TahukoKids play={k.play} hint={k.hint} />
       <div className={styles.bubble} data-reveal="">
         {k.lines.map((line) => (
-          <p key={line}>{line}</p>
+          <p key={line}>{highlight(line)}</p>
         ))}
       </div>
       <p className={styles.closing} data-reveal="">

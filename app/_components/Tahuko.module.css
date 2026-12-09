@@ -80,16 +80,19 @@
 .bubble p + p {
   margin-top: 2px;
 }
+.bubble em {
+  font-style: inherit;
+  font-weight: 600;
+  color: var(--rani);
+}
 
 .closing {
   margin: 22px 0 0;
   font-family: var(--script);
-  font-size: 40px;
-  line-height: 1.1;
-  color: var(--rani);
-}
-:root:lang(gu) .closing {
   font-size: 34px;
+  line-height: 1.15;
+  text-wrap: balance;
+  color: var(--rani);
 }
 .signature {
   margin: 8px 0 0;

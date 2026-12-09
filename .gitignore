@@ -45,3 +45,6 @@ next-env.d.ts
 
 # photos staged for upload to S3, kept out of git
 /s3-upload/
+
+# the music player's song, original copy; it is served from S3 (app/_data/wedding.ts)
+/music/

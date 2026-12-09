@@ -8,7 +8,7 @@ import { burstFrom, prefersReducedMotion } from "../_lib/utils";
 import styles from "./Tahuko.module.css";
 
 /*
- * A short dhol beat synthesised with Web Audio, like the tanpura in Music.tsx, so no audio file ships.
+ * A short dhol beat synthesised with Web Audio, so no audio file ships.
  * "dha" is the deep bass skin, "ta" the sharp treble skin.
  */
 let audio: { ac: AudioContext; noise: AudioBuffer } | null = null;
