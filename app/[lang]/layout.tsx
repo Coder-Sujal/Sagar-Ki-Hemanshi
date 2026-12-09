@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { lang } from "next/root-params";
 
@@ -36,7 +37,11 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const value = await lang();
   return (
     <html lang={hasLocale(value) ? value : "en"} className={fontVariables}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Vercel Web Analytics: cookieless page views, reported only from the Vercel deployment. */}
+        <Analytics />
+      </body>
     </html>
   );
 }
