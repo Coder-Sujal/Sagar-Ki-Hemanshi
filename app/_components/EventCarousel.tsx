@@ -19,6 +19,7 @@ type Card = {
   venue: string;
   address: string;
   mapsUrl: string;
+  host: string;
   blurb: string;
   wear: string;
 };
@@ -131,6 +132,10 @@ export default function EventCarousel({
                   <span className={styles.venue}>{c.venue}</span>
                   <span className={styles.address}>{c.address}</span>
                 </span>
+              </span>
+              <span className={cx(styles.fact, styles.host)}>
+                <Icon name="heart" />
+                {c.host}
               </span>
             </div>
             <p>{c.blurb}</p>

@@ -1,0 +1,188 @@
+.family {
+  background-color: var(--paper-2);
+  background-image: var(--noise);
+}
+
+/*
+ * The kankotri page: a cream card in a gold double rule, made a doorway with the toran along
+ * its top edge and a kalash on its threshold. The top padding clears the garland's swags and
+ * centre strand; the bottom padding makes room for the kalash.
+ */
+.page {
+  position: relative;
+  max-width: 400px;
+  margin: 0 auto 34px;
+  /* Narrow sides, so two columns of names fit on a 390px phone. */
+  padding: 92px 14px 96px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line), 0 24px 34px -28px rgba(60, 50, 20, 0.6);
+}
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 3px double var(--gold-light);
+  border-radius: 13px;
+  pointer-events: none;
+}
+.toran {
+  position: absolute;
+  top: -16px;
+  left: -5%;
+  width: 110%;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgba(60, 50, 20, 0.22));
+}
+
+.group + .group {
+  margin-top: 26px;
+}
+
+/* Watercolour ornaments between groups. */
+.sprig {
+  display: block;
+  width: 124px;
+  height: auto;
+  margin: 0 auto 12px;
+}
+.peacocks {
+  display: block;
+  width: min(270px, 88%);
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+/* The kalash on the threshold: it sits on the card's bottom edge, half over the gold rule. */
+.kalash {
+  position: absolute;
+  left: 50%;
+  bottom: -34px;
+  width: 118px;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 10px 8px rgba(60, 50, 20, 0.2));
+}
+
+/* A small lit diya over the elders' names: the only motion here is its flame's soft glow. */
+.diya {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 2px;
+  color: var(--marigold);
+}
+.diya::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(227, 154, 45, 0.35), rgba(227, 154, 45, 0) 100%);
+  animation: glow 3.2s ease-in-out infinite alternate;
+}
+.diya :global(.ic) {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.4;
+}
+@keyframes glow {
+  from { opacity: 0.55; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1.06); }
+}
+
+/* Group headings in the card's maroon script, between two gold flourishes. */
+.group h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--script);
+  font-size: 31px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--rani);
+}
+.group h3 :global(.ic) {
+  width: 30px;
+  height: 14px;
+  margin-top: 4px;
+  color: var(--gold);
+}
+.group h3 .mirror {
+  transform: scaleX(-1);
+}
+:root:lang(gu) .group h3 {
+  font-size: 29px;
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+/* The family's village, as a third line under each name. */
+.place {
+  margin-top: 1px;
+  font-family: var(--display);
+  font-size: 12px;
+  font-style: normal;
+  letter-spacing: calc(0.08em * var(--track));
+  color: var(--gold);
+}
+
+/*
+ * Two columns of names, each a given name over its lineage. Couples, and an odd last
+ * single name, span both columns (Family.tsx decides which).
+ */
+.names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.names > li {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 1px;
+  text-wrap: balance;
+}
+.names > .wide {
+  grid-column: 1 / -1;
+}
+.who {
+  font-family: var(--display);
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--gold);
+}
+.who b {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.lineage {
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+:root:lang(gu) .who {
+  font-size: 14px;
+}
+:root:lang(gu) .who b {
+  font-size: 17.5px;
+}
+:root:lang(gu) .lineage {
+  font-size: 13.5px;
+}

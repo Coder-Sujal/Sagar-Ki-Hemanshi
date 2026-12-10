@@ -3,6 +3,7 @@ import Blessings from "../_components/Blessings";
 import Cover from "../_components/Cover";
 import Events from "../_components/Events";
 import Extras from "../_components/Extras";
+import Family from "../_components/Family";
 import Footer from "../_components/Footer";
 import Hero from "../_components/Hero";
 import { IconSprite } from "../_components/Icon";
@@ -37,6 +38,7 @@ export default async function Home() {
           <Cover />
           <Hero />
           <Welcome />
+          <Family />
           <Tahuko />
           <SaveTheDate />
           <Events />

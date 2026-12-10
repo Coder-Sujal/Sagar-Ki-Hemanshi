@@ -22,6 +22,16 @@ export function IconSprite() {
           d="M4 16h52 M30 16c-6-2-10-6-11-11 5 1 9 5 11 11Zm0 0c6-2 10-6 11-11-5 1-9 5-11 11Zm0 0c-6 2-10 6-11 11 5-1 9-5 11-11Zm0 0c6 2 10 6 11 11-5-1-9-5-11-11Z"
         />
       </symbol>
+      {/* A kankotri flourish: a tendril that ends in a curl, drawn to sit left of a heading. */}
+      <symbol id="i-curl" viewBox="0 0 34 16">
+        <path
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+          d="M33 9.5H14.5C9 9.5 4 7.6 4 4.6 4 2.5 5.8 1 7.8 1s3.4 1.4 3.4 3.1c0 1.5-1.1 2.5-2.5 2.5-1.1 0-1.9-.7-1.9-1.7 M24 9.5c1.2-2.6 3.6-4 6.4-3.9 M20 9.5c-.9 2.4-2.9 3.9-5.4 4.3"
+        />
+      </symbol>
       <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-5H9v5H4Z" /></symbol>
       <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7Z M19 16c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3Z" /></symbol>
       <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M12 7v5l3 2" /></symbol>

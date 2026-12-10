@@ -120,7 +120,7 @@
   color: var(--rani);
 }
 
-/* Time and place in one tinted panel. */
+/* Time, place and host in one tinted panel. */
 .facts {
   display: grid;
   border-radius: 16px;
@@ -163,6 +163,12 @@
   font-style: italic;
   line-height: 1.4;
   color: var(--ink-soft);
+}
+.host {
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--olive-deep);
 }
 .card p {
   margin: 0;

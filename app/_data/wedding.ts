@@ -72,6 +72,11 @@ export const celebrations: {
   { id: "vivah", place: "palace", image: mandap, swatches: ["#B5352F", "#D97A8E", "#B08D4C"], tone: "rgba(217,122,142,.2)" },
 ];
 
+export type FamilyGroupId = "divyaAashish" | "aagaman" | "darshan" | "bhanej" | "mosal";
+
+/** The family's name lists, in the order a kankotri prints them. The names are in the dictionaries. */
+export const familyGroups: FamilyGroupId[] = ["divyaAashish", "aagaman", "darshan", "bhanej", "mosal"];
+
 export type PaletteId = "sage" | "blush" | "ivory" | "marigold" | "rani";
 
 export const palette: { id: PaletteId; color: string }[] = [
