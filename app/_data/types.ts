@@ -1,6 +1,21 @@
 import type { Locale } from "../_lib/locale";
 import type { BlessingError } from "../_lib/blessing";
-import type { CelebrationId, FamilyGroupId, NavId, PaletteId, PlaceId, TimelineIcon } from "./wedding";
+import type { CelebrationId, FamilyGroupId, NavId, PaletteId, PlaceId, SisterGroupId, TimelineIcon } from "./wedding";
+
+/** One group of names as a kankotri prints it, under its own heading. */
+export type NameGroup = {
+  title: string;
+  /** What the heading means, for guests who don't read Gujarati. Left out on the Gujarati page. */
+  note?: string;
+  /**
+   * One person or couple each, with the honorific the card prints (સ્વ., અ.સૌ., શ્રી, કુ.).
+   * The given name is between *asterisks*; what follows the last one (father's or husband's
+   * name and surname) goes on a quieter second line. Two given names make a couple.
+   */
+  names: string[];
+  /** The family's village, shown under each of the group's names. */
+  place?: string;
+};
 
 /** Every word on the invitation, in one language. app/_data/en.ts and gu.ts each fill it in. */
 export type Dictionary = {
@@ -110,22 +125,14 @@ export type Dictionary = {
     eyebrow: string;
     title: string;
     sub: string;
-    groups: Record<
-      FamilyGroupId,
-      {
-        title: string;
-        /** What the heading means, for guests who don't read Gujarati. Left out on the Gujarati page. */
-        note?: string;
-        /**
-         * One person or couple each, with the honorific the card prints (સ્વ., અ.સૌ., શ્રી).
-         * The given name is between *asterisks*; what follows the last one (father's or husband's
-         * name and surname) goes on a quieter second line. Two given names make a couple.
-         */
-        names: string[];
-        /** The family's village, shown under each of the group's names. */
-        place?: string;
-      }
-    >;
+    groups: Record<FamilyGroupId, NameGroup>;
+  };
+  /** The groom's sisters and nieces, in a section of their own after the family. */
+  sisters: {
+    /** The section's name for screen readers; it has no visible heading of its own. */
+    aria: string;
+    /** A sister or niece each: one given name, no couples. */
+    groups: Record<SisterGroupId, NameGroup>;
   };
   /** The children's call: a short verse in the voice of the family's little ones. */
   tahuko: {

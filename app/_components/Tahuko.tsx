@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 import { getDictionary } from "../_data/dictionary";
 import { cx } from "../_lib/utils";
 import SectionHead from "./SectionHead";
@@ -12,6 +14,8 @@ const highlight = (line: string) => line.split("*").map((part, i) => (i % 2 ? <e
 export default async function Tahuko() {
   const t = await getDictionary();
   const k = t.tahuko;
+  // The names go in even rows of up to four (eleven make 4, 4, 3), so no row starts with a dot.
+  const perRow = Math.ceil(k.names.length / Math.ceil(k.names.length / 4));
 
   return (
     <section className={cx("sec", styles.tahuko)} id="tahuko" aria-labelledby="tahuko-title">
@@ -30,8 +34,11 @@ export default async function Tahuko() {
         {k.signature}
       </p>
       <ul className={styles.names} data-reveal="">
-        {k.names.map((name) => (
-          <li key={name}>{name}</li>
+        {k.names.map((name, i) => (
+          <Fragment key={name}>
+            {i > 0 && i % perRow === 0 && <li className={styles.break} aria-hidden="true" />}
+            <li>{name}</li>
+          </Fragment>
         ))}
       </ul>
     </section>

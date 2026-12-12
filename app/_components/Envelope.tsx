@@ -7,8 +7,9 @@ import seal from "../_assets/seal.webp";
 import { burstFrom, prefersReducedMotion } from "../_lib/utils";
 import styles from "./Cover.module.css";
 import { Icon } from "./Icon";
+import { useMusic } from "./Music";
 
-/** The sealed envelope. Breaking the seal opens the flap, lifts the card out and scrolls on to the hero. */
+/** The sealed envelope. Breaking the seal starts our song, opens the flap, lifts the card out and scrolls on to the hero. */
 export default function Envelope({
   names,
   cardTitle,
@@ -25,6 +26,7 @@ export default function Envelope({
   opened: string;
 }) {
   const [open, setOpen] = useState(false);
+  const { play } = useMusic();
   const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -32,6 +34,8 @@ export default function Envelope({
   function breakSeal(e: React.MouseEvent<HTMLButtonElement>) {
     if (open) return;
     setOpen(true);
+    // Inside the tap itself, so phones allow the sound.
+    play();
     burstFrom(e.currentTarget, 50);
     const reduce = prefersReducedMotion();
     timer.current = window.setTimeout(
