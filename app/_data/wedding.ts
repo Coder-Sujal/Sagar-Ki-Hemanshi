@@ -77,6 +77,11 @@ export type FamilyGroupId = "divyaAashish" | "aagaman" | "darshan" | "bhanej" | 
 /** The family's name lists, in the order a kankotri prints them. The names are in the dictionaries. */
 export const familyGroups: FamilyGroupId[] = ["divyaAashish", "aagaman", "darshan", "bhanej", "mosal"];
 
+export type SisterGroupId = "baheno" | "bhatrijio";
+
+/** The sisters' section: the groom's sisters, then his nieces. */
+export const sisterGroups: SisterGroupId[] = ["baheno", "bhatrijio"];
+
 export type PaletteId = "sage" | "blush" | "ivory" | "marigold" | "rani";
 
 export const palette: { id: PaletteId; color: string }[] = [

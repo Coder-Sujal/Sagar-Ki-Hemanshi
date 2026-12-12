@@ -15,6 +15,7 @@ import Petals from "../_components/Petals";
 import RevealObserver from "../_components/RevealObserver";
 import Saptapadi from "../_components/Saptapadi";
 import SaveTheDate from "../_components/SaveTheDate";
+import Sisters from "../_components/Sisters";
 import Tahuko from "../_components/Tahuko";
 import Venue from "../_components/Venue";
 import WeddingDay from "../_components/WeddingDay";
@@ -39,6 +40,7 @@ export default async function Home() {
           <Hero />
           <Welcome />
           <Family />
+          <Sisters />
           <Tahuko />
           <SaveTheDate />
           <Events />

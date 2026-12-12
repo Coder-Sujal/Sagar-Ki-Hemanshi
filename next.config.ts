@@ -14,12 +14,13 @@ const nextConfig: NextConfig = {
     // Only the manifest's own folder, e.g. https://d1abc23xyz.cloudfront.net/memories/**
     remotePatterns: memoriesManifest ? [new URL("./**", memoriesManifest)] : [],
   },
-  // The invitation lives in app/[lang]. English keeps the plain address `/`; Gujarati is at `/gu`.
+  // The invitation lives in app/[lang]. Most guests read Gujarati, so it has the plain address `/`;
+  // English is at `/en`. Older `/gu` links go to `/`.
   async rewrites() {
-    return [{ source: "/", destination: "/en" }];
+    return [{ source: "/", destination: "/gu" }];
   },
   async redirects() {
-    return [{ source: "/en", destination: "/", permanent: false }];
+    return [{ source: "/gu", destination: "/", permanent: false }];
   },
 };
 

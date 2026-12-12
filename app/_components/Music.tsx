@@ -9,13 +9,15 @@ import styles from "./Music.module.css";
 
 /*
  * The couple's song (app/_data/wedding.ts), streamed from CloudFront by one <audio> element.
- * Nothing downloads until a guest first presses play; then it loops until they pause it.
+ * Nothing downloads until a guest breaks the seal or presses play; then it loops until they pause it.
  */
 
 type Song = { src: string; seconds: number };
 
 type MusicState = {
   playing: boolean;
+  /** Start the song, or carry on if it is already playing. */
+  play: () => void;
   toggle: () => void;
   /** Back to the beginning, and play. */
   restart: () => void;
@@ -103,7 +105,7 @@ export function MusicProvider({ song, children }: { song: Song; children: React.
   }, [seek, playing, play]);
 
   return (
-    <MusicContext value={{ playing, toggle: playing ? pause : play, restart, seek, at, length }}>
+    <MusicContext value={{ playing, play, toggle: playing ? pause : play, restart, seek, at, length }}>
       <audio
         ref={audio}
         src={song.src}
@@ -129,7 +131,7 @@ export function MusicProvider({ song, children }: { song: Song; children: React.
   );
 }
 
-function useMusic() {
+export function useMusic() {
   const ctx = useContext(MusicContext);
   if (!ctx) throw new Error("useMusic must be used inside <MusicProvider>");
   return ctx;

@@ -1,0 +1,104 @@
+.sisters {
+  background-color: var(--paper);
+  background-image: var(--noise);
+}
+
+.group + .group {
+  margin-top: 40px;
+}
+
+/* The bangles watercolour, just over the sisters' heading. */
+.bangles {
+  display: block;
+  width: min(210px, 62%);
+  height: auto;
+  margin: 0 auto 10px;
+}
+
+/* Group headings, quiet between two thin gold threads; the names below are what stands out. */
+.group h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: calc(0.08em * var(--track));
+  color: var(--olive);
+}
+.group h3::before,
+.group h3::after {
+  content: "";
+  flex: 0 1 44px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(176, 141, 76, 0), var(--gold));
+}
+.group h3::after {
+  background: linear-gradient(270deg, rgba(176, 141, 76, 0), var(--gold));
+}
+.note {
+  margin: 1px 0 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* Three across: honorific, then the given name in script, then the father's or husband's name. */
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 14px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  container-type: inline-size;
+}
+.names > li {
+  display: grid;
+  flex: 0 0 calc((100% - 28px) / 3);
+  align-content: start;
+  justify-items: center;
+  text-wrap: balance;
+}
+.honorific {
+  font-family: var(--display);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: calc(0.16em * var(--track));
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.given {
+  margin-top: 2px;
+  font-family: var(--script);
+  /* Sized to the row, so the longest given name still fits a third of a 390px phone. */
+  font-size: min(32px, 8.4cqi);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--rani);
+}
+.lineage {
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+:root:lang(gu) .group h3 {
+  font-size: 19px;
+  font-weight: 600;
+}
+:root:lang(gu) .honorific {
+  font-size: 13px;
+}
+:root:lang(gu) .given {
+  font-size: min(29px, 9cqi);
+  line-height: 1.25;
+}
+:root:lang(gu) .lineage {
+  font-size: 13.5px;
+}
