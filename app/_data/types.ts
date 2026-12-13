@@ -1,6 +1,9 @@
 import type { Locale } from "../_lib/locale";
 import type { BlessingError } from "../_lib/blessing";
-import type { CelebrationId, FamilyGroupId, NavId, PaletteId, PlaceId, SisterGroupId, TimelineIcon } from "./wedding";
+import type { CelebrationId, ContactId, FamilyGroupId, NavId, PaletteId, PlaceId, SisterGroupId, TimelineIcon } from "./wedding";
+
+/** How a line of the welcome's kankotri paragraph is set. See `welcome.intro`. */
+export type IntroLine = "grace" | "home" | "parents" | "link" | "name" | "request";
 
 /** One group of names as a kankotri prints it, under its own heading. */
 export type NameGroup = {
@@ -53,9 +56,17 @@ export type Dictionary = {
   welcome: {
     aria: string;
     shubh: string;
-    blessing: string;
-    parents: Record<"groom" | "bride", { father: string; mother: string; role: string }>;
-    request: string;
+    /**
+     * The opening paragraph of the family's printed kankotri, a line each, in this language's own
+     * word order. `kind` sets how a line looks:
+     * - grace: the Kuldevi's blessing, in italics
+     * - home: the family's village, in small gold capitals
+     * - parents: a couple's names, where " & " becomes a gold script ampersand
+     * - link: the small words in between
+     * - name: the groom or bride, with the given name between *asterisks* in the script face
+     * - request: the closing invitation
+     */
+    intro: { kind: IntroLine; text: string }[];
     countdownCaption: string;
     countdownAria: string;
     units: { d: string; h: string; m: string; s: string };
@@ -162,6 +173,23 @@ export type Dictionary = {
     alt: string;
   };
   venue: { eyebrow: string; title: string; alt: string; openMaps: string };
+  /** Who to call with questions, after the venue. */
+  contact: {
+    eyebrow: string;
+    title: string;
+    sub: string;
+    /** Accessible name of each call link. `{name}` (without the asterisks) and `{phone}` are filled in. */
+    call: string;
+    people: Record<
+      ContactId,
+      {
+        /** As in the family's lists: honorific, *given name*, then father's name and surname. */
+        name: string;
+        /** The number as guests read it; the link dials the one in app/_data/wedding.ts. */
+        phone: string;
+      }
+    >;
+  };
   blessings: {
     eyebrow: string;
     title: string;

@@ -7,7 +7,7 @@ import { cx } from "../_lib/utils";
 import styles from "./Sisters.module.css";
 import Torn from "./Torn";
 
-/** "Kum. *Nidhi* Hasmukhbhai Chodvadiya" splits into "Kum.", "Nidhi" and "Hasmukhbhai Chodvadiya". */
+/** "Kum. *Kruti* Hasmukhbhai Chodvadiya" splits into "Kum.", "Kruti" and "Hasmukhbhai Chodvadiya". */
 function splitName(text: string) {
   const [honorific = "", given = "", lineage = ""] = text.split("*").map((part) => part.trim());
   return { honorific, given, lineage };

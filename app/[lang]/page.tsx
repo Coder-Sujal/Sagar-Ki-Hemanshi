@@ -1,5 +1,6 @@
 import Backdrop from "../_components/Backdrop";
 import Blessings from "../_components/Blessings";
+import Contact from "../_components/Contact";
 import Cover from "../_components/Cover";
 import Events from "../_components/Events";
 import Extras from "../_components/Extras";
@@ -48,6 +49,7 @@ export default async function Home() {
           <Saptapadi />
           <Memories />
           <Venue />
+          <Contact />
           <Blessings />
           <Extras />
         </main>

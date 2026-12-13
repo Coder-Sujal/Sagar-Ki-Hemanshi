@@ -82,6 +82,17 @@ export type SisterGroupId = "baheno" | "bhatrijio";
 /** The sisters' section: the groom's sisters, then his nieces. */
 export const sisterGroups: SisterGroupId[] = ["baheno", "bhatrijio"];
 
+export type ContactId = "jayantibhai" | "hasmukhbhai";
+
+/**
+ * Who guests can call, in the order shown, with each number as a phone dials it.
+ * Their names, and each number as it is printed, are in the dictionaries.
+ */
+export const contacts: { id: ContactId; tel: string }[] = [
+  { id: "jayantibhai", tel: "+918849466099" },
+  { id: "hasmukhbhai", tel: "+919227927480" },
+];
+
 export type PaletteId = "sage" | "blush" | "ivory" | "marigold" | "rani";
 
 export const palette: { id: PaletteId; color: string }[] = [
