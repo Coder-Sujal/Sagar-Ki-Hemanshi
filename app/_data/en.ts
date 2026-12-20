@@ -55,7 +55,7 @@ const en: Dictionary = {
       { kind: "link", text: "to the daughter of" },
       { kind: "name", text: "Chi. *Hemanshi*" },
       { kind: "parents", text: "Smt. Ansoyaben & Shri Jitubhai Nanubhai Rajpara" },
-      { kind: "home", text: "of Kerala (Dhar), now of Sachin (Surat)," },
+      { kind: "home", text: "of Kerala (Dhar), now of Surat" },
       { kind: "link", text: "on Tuesday, 16 February 2027." },
       { kind: "request", text: "We warmly invite you and your family to join us and bless the couple." },
     ],
